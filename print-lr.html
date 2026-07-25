@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Print LR | MAIP Logistics</title>
+
+    <link rel="stylesheet" href="css/print.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="lr-card">
+
+        <div class="header">
+
+    <h1>MAIP LOGISTICS</h1>
+
+    <h2>LORRY RECEIPT (LR)</h2>
+
+    <p>Tikri Border, Bahadurgarh, Haryana</p>
+
+    <p>Phone: +91-XXXXXXXXXX | Email: info@maiplogistics.com</p>
+
+</div>
+
+        <div class="details">
+
+            <div class="row">
+                <span>LR Number</span>
+                <strong id="lrNo"></strong>
+            </div>
+
+            <div class="row">
+                <span>Booking Date</span>
+                <strong id="bookingDate"></strong>
+            </div>
+
+            <div class="row">
+                <span>Customer</span>
+                <strong id="customer"></strong>
+            </div>
+
+            <div class="row">
+                <span>Vehicle</span>
+                <strong id="vehicle"></strong>
+            </div>
+
+            <div class="row">
+                <span>Driver</span>
+                <strong id="driver"></strong>
+            </div>
+
+            <div class="row">
+                <span>Driver Mobile</span>
+                <strong id="driverMobile"></strong>
+            </div>
+
+            <div class="row">
+                <span>Origin</span>
+                <strong id="origin"></strong>
+            </div>
+
+            <div class="row">
+                <span>Destination</span>
+                <strong id="destination"></strong>
+            </div>
+
+            <div class="row">
+                <span>Material</span>
+                <strong id="material"></strong>
+            </div>
+
+            <div class="row">
+                <span>Weight</span>
+                <strong id="weight"></strong>
+            </div>
+
+            <div class="row">
+                <span>Freight</span>
+                <strong id="freight"></strong>
+            </div>
+
+            <div class="row">
+                <span>Status</span>
+                <strong id="status"></strong>
+            </div>
+
+            <div class="row">
+                <span>Remarks</span>
+                <strong id="remarks"></strong>
+            </div>
+
+        </div>
+        <div class="goods-table">
+
+    <table>
+
+        <thead>
+
+            <tr>
+
+                <th>Material</th>
+
+                <th>Weight</th>
+
+                <th>Freight</th>
+
+                <th>Status</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            <tr>
+
+                <td id="tableMaterial"></td>
+
+                <td id="tableWeight"></td>
+
+                <td id="tableFreight"></td>
+
+                <td id="tableStatus"></td>
+
+            </tr>
+
+        </tbody>
+
+    </table>
+
+</div>
+
+        <div class="signatures">
+
+            <div>
+                ______________________
+                <br>
+                Driver Signature
+            </div>
+
+            <div>
+                ______________________
+                <br>
+                Receiver Signature
+            </div>
+
+        </div>
+
+        <div class="buttons">
+
+            <button onclick="window.print()">
+
+                Print LR
+
+            </button>
+
+            <button onclick="window.close()">
+
+                Close
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="js/print.js"></script>
+
+</body>
+
+</html>

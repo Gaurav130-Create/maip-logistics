@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Customers | MAIP Logistics</title>
+
+    <link rel="stylesheet" href="css/customers.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Customer Management</h1>
+
+    <form id="customerForm">
+
+        <input
+            type="text"
+            id="customerName"
+            placeholder="Customer Name"
+            required>
+
+        <input
+            type="text"
+            id="customerPhone"
+            placeholder="Phone Number"
+            required>
+
+        <input
+            type="text"
+            id="customerCity"
+            placeholder="City"
+            required>
+
+        <button type="submit">
+
+            Add Customer
+
+        </button>
+
+    </form>
+
+    <table>
+
+        <thead>
+
+            <tr>
+
+                <th>Name</th>
+                <th>Phone</th>
+                <th>City</th>
+                <th>Action</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody id="customerTable">
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<script src="js/customers.js"></script>
+
+</body>
+</html>

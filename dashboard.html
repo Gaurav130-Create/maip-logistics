@@ -103,7 +103,26 @@ Add LR
         type="text"
         placeholder="Search LR, Customer, Vehicle">
 </div>
+<div class="filters">
 
+    <select id="statusFilter">
+
+        <option value="">All Status</option>
+        <option value="Pending">Pending</option>
+        <option value="Transit">Transit</option>
+        <option value="Delivered">Delivered</option>
+
+    </select>
+
+    <input
+        type="date"
+        id="dateFilter">
+
+    <button id="clearFilters">
+        Clear
+    </button>
+
+</div>
     <div class="top-actions">
 
        <button class="action-btn primary" id="openModal">

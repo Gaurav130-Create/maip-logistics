@@ -116,3 +116,70 @@ form.addEventListener("submit", function (e) {
     window.location.href = "dashboard.html";
 
 });
+function loadCustomers() {
+
+    const customers = JSON.parse(localStorage.getItem("customers")) || [];
+
+    const customerDropdown = document.getElementById("customer");
+
+    customerDropdown.innerHTML = `
+        <option value="">Select Customer</option>
+    `;
+
+    customers.forEach(customer => {
+
+        customerDropdown.innerHTML += `
+            <option value="${customer.name}">
+                ${customer.name}
+            </option>
+        `;
+
+    });
+
+}
+loadCustomers();
+function loadVehicles() {
+
+    const vehicles = JSON.parse(localStorage.getItem("vehicles")) || [];
+
+    const vehicleDropdown = document.getElementById("vehicle");
+
+    vehicleDropdown.innerHTML = `
+        <option value="">Select Vehicle</option>
+    `;
+
+    vehicles.forEach(vehicle => {
+
+        vehicleDropdown.innerHTML += `
+            <option value="${vehicle.number}">
+                ${vehicle.number}
+            </option>
+        `;
+
+    });
+
+}
+document.getElementById("vehicle").addEventListener("change", function () {
+
+    const vehicles = JSON.parse(localStorage.getItem("vehicles")) || [];
+
+    const selected = vehicles.find(
+        vehicle => vehicle.number === this.value
+    );
+
+    if (selected) {
+
+        document.getElementById("driver").value = selected.driver;
+
+        document.getElementById("driverMobile").value = selected.mobile;
+
+    } else {
+
+        document.getElementById("driver").value = "";
+
+        document.getElementById("driverMobile").value = "";
+
+    }
+
+});
+loadVehicles();

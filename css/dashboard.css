@@ -925,4 +925,42 @@ table{
 
     transform:translateY(-2px);
 
+}/* ==========================
+   Filters
+========================== */
+
+.filters{
+
+    display:flex;
+    gap:15px;
+    margin:20px 0;
+    flex-wrap:wrap;
+
+}
+
+.filters select,
+.filters input{
+
+    padding:10px 14px;
+    border:1px solid #ddd;
+    border-radius:8px;
+    font-size:14px;
+
+}
+
+.filters button{
+
+    background:#111827;
+    color:#fff;
+    border:none;
+    padding:10px 18px;
+    border-radius:8px;
+    cursor:pointer;
+
+}
+
+.filters button:hover{
+
+    background:#2563eb;
+
 }

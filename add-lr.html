@@ -46,14 +46,26 @@
             </div>
 
             <div class="input-group">
-                <label>Customer Name</label>
-                <input type="text" id="customer" placeholder="Customer Name">
-            </div>
+    <label>Customer Name</label>
+
+    <select id="customer" required>
+
+        <option value="">Select Customer</option>
+
+    </select>
+
+</div>
 
             <div class="input-group">
-                <label>Vehicle Number</label>
-                <input type="text" id="vehicle" placeholder="HR55AB1234">
-            </div>
+    <label>Vehicle Number</label>
+
+    <select id="vehicle" required>
+
+        <option value="">Select Vehicle</option>
+
+    </select>
+
+</div>
 
         </div>
     </div>
@@ -69,9 +81,10 @@
             <div class="input-group">
                 <label>Driver Name</label>
                 <input
-type="text"
-id="driver"
-placeholder="Driver Name">
+    type="text"
+    id="driver"
+    placeholder="Driver Name"
+    readonly>
             </div>
 
             <div class="input-group">
@@ -79,7 +92,8 @@ placeholder="Driver Name">
                 <input
 type="tel"
 id="driverMobile"
-placeholder="98XXXXXXXX">
+placeholder="98XXXXXXXX"
+readonly>
             </div>
 
         </div>
@@ -152,9 +166,9 @@ id="weight">
             <div class="input-group">
                 <label>Freight</label>
                 <input
-type="number"
-id="freight"
-placeholder="5000">
+     type="number"
+       id="freight"
+       placeholder="5000">
             </div>
 
             <div class="input-group">

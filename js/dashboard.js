@@ -52,7 +52,7 @@ function badge(status) {
 }
 
 // Render Table
-function renderTable() {
+function renderTable(data = lrData) {
 
     const table = document.getElementById("lrTable");
 
@@ -60,7 +60,7 @@ function renderTable() {
 
     table.innerHTML = "";
 
-    lrData.forEach((item, index) => {
+    data.forEach((item,index)=>{
 
         table.innerHTML += `
 
@@ -91,8 +91,8 @@ onclick="editLR(${index})">
 
 <button
 class="pdf-btn"
-title="Download PDF"
-onclick="generatePDF(${index})">
+title="Print LR"
+onclick="printLR(${index})">
 
 <i class="fa-solid fa-file-pdf"></i>
 
@@ -185,33 +185,14 @@ function editLR(index){
     window.location.href = "add-lr.html";
 
 }
+function printLR(index) {
 
-// Live Search
-const searchInput = document.getElementById("searchInput");
+    localStorage.setItem("printIndex", index);
 
-if (searchInput) {
-
-    searchInput.addEventListener("input", function () {
-
-        const value = this.value.toLowerCase();
-
-        document.querySelectorAll("#lrTable tr").forEach(row => {
-
-            row.style.display =
-
-                row.innerText
-                    .toLowerCase()
-                    .includes(value)
-
-                    ? ""
-
-                    : "none";
-
-        });
-
-    });
+    window.open("print-lr.html", "_blank");
 
 }
+// Live Search
 
 // Initial Load
 renderTable();
@@ -231,3 +212,46 @@ Customer : ${lr.customer}
     );
 
 }
+
+// ==========================
+// Apply Filters
+// ==========================
+
+function applyFilters() {
+
+    const search =
+        document.getElementById("searchInput").value.toLowerCase();
+
+    const status =
+        document.getElementById("statusFilter").value;
+
+    let filtered = lrData.filter(item => {
+
+        const matchSearch =
+
+            item.lrNo.toLowerCase().includes(search) ||
+
+            item.customer.toLowerCase().includes(search) ||
+
+            item.vehicle.toLowerCase().includes(search);
+
+        const matchStatus =
+
+            status === "" ||
+
+            item.status === status;
+
+        return matchSearch && matchStatus;
+
+    });
+
+    renderTable(filtered);
+
+}
+document
+.getElementById("searchInput")
+.addEventListener("input", applyFilters);
+
+document
+.getElementById("statusFilter")
+.addEventListener("change", applyFilters);

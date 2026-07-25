@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Vehicle Management | MAIP Logistics</title>
+
+    <link rel="stylesheet" href="css/vehicles.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Vehicle Management</h1>
+
+    <form id="vehicleForm">
+
+        <input
+            type="text"
+            id="vehicleNumber"
+            placeholder="Vehicle Number"
+            required>
+
+        <input
+            type="text"
+            id="driverName"
+            placeholder="Driver Name"
+            required>
+
+        <input
+            type="text"
+            id="driverMobile"
+            placeholder="Driver Mobile"
+            required>
+
+        <button type="submit">
+
+            Add Vehicle
+
+        </button>
+
+    </form>
+
+    <table>
+
+        <thead>
+
+            <tr>
+
+                <th>Vehicle</th>
+                <th>Driver</th>
+                <th>Mobile</th>
+                <th>Action</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody id="vehicleTable"></tbody>
+
+    </table>
+
+</div>
+
+<script src="js/vehicles.js"></script>
+
+</body>
+
+</html>
