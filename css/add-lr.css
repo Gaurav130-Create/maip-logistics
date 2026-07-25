@@ -1,0 +1,175 @@
+/* ===========================
+   MAIP Logistics - Add LR
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+body{
+    background:#F8FAFC;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:40px;
+}
+
+.container{
+    width:100%;
+    max-width:950px;
+}
+
+.card{
+    background:#fff;
+    border-radius:24px;
+    padding:45px;
+    box-shadow:0 25px 60px rgba(15,23,42,.08);
+}
+
+.card h1{
+    color:#0F172A;
+    font-size:38px;
+    margin-bottom:10px;
+}
+
+.card p{
+    color:#64748B;
+    margin-bottom:40px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:25px;
+}
+
+label{
+    display:block;
+    margin-bottom:10px;
+    font-weight:600;
+    color:#334155;
+}
+
+input,
+select{
+
+    width:100%;
+    padding:16px;
+    border:1px solid #CBD5E1;
+    border-radius:12px;
+    outline:none;
+    font-size:15px;
+    transition:.3s;
+
+}
+
+input:focus,
+select:focus{
+
+    border-color:#2563EB;
+
+    box-shadow:0 0 0 4px rgba(37,99,235,.15);
+
+}
+
+button{
+
+    margin-top:35px;
+
+    width:100%;
+
+    border:none;
+
+    padding:18px;
+
+    background:#2563EB;
+
+    color:white;
+
+    border-radius:14px;
+
+    font-size:17px;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+button:hover{
+
+    background:#1D4ED8;
+
+    transform:translateY(-3px);
+
+}
+
+@media(max-width:768px){
+
+.grid{
+
+grid-template-columns:1fr;
+
+}
+
+.card{
+
+padding:25px;
+
+}
+
+}.section{
+
+    margin-bottom:45px;
+
+}
+
+.section h2{
+
+    margin-bottom:20px;
+
+    color:#0F172A;
+
+    font-size:24px;
+
+}
+
+.input-group{
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+textarea{
+
+    width:100%;
+
+    border:1px solid #CBD5E1;
+
+    border-radius:14px;
+
+    padding:18px;
+
+    resize:none;
+
+    outline:none;
+
+    font-size:15px;
+
+}
+
+textarea:focus{
+
+    border-color:#2563EB;
+
+    box-shadow:0 0 0 4px rgba(37,99,235,.15);
+
+}
