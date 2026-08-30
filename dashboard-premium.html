@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>MAIP Logistics | Command Center</title>
+
+    <!-- Google Font -->
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Premium Dashboard CSS -->
+    <link
+        rel="stylesheet"
+        href="css/dashboard-premium.css">
+
+</head>
+
+
+<body>
+
+
+<div class="app-shell">
+
+
+    <!-- =========================================
+         SIDEBAR
+    ========================================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+
+        <div class="brand">
+
+            <div class="brand-logo">
+
+                <i class="fa-solid fa-truck-fast"></i>
+
+            </div>
+
+            <div>
+
+                <h2>MAIP</h2>
+
+                <span>LOGISTICS</span>
+
+            </div>
+
+        </div>
+
+
+        <div class="sidebar-section">
+
+            <span class="section-label">
+                MAIN MENU
+            </span>
+
+
+            <nav class="nav-menu">
+
+                <a
+                    href="dashboard-premium.html"
+                    class="nav-item active">
+
+                    <i class="fa-solid fa-grid-2"></i>
+
+                    <span>Dashboard</span>
+
+                </a>
+
+
+                <a
+                    href="all-lr.html"
+                    class="nav-item">
+
+                    <i class="fa-solid fa-file-lines"></i>
+
+                    <span>All LRs</span>
+
+                    <span
+                        class="nav-count"
+                        id="sidebarLRCount">
+                        0
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="customers.html"
+                    class="nav-item">
+
+                    <i class="fa-solid fa-users"></i>
+
+                    <span>Customers</span>
+
+                </a>
+
+
+                <a
+                    href="vehicles.html"
+                    class="nav-item">
+
+                    <i class="fa-solid fa-truck"></i>
+
+                    <span>Vehicles</span>
+
+                </a>
+
+
+                <a
+                    href="reports.html"
+                    class="nav-item">
+
+                    <i class="fa-solid fa-chart-pie"></i>
+
+                    <span>Reports</span>
+
+                </a>
+
+            </nav>
+
+        </div>
+
+
+        <div class="sidebar-section">
+
+            <span class="section-label">
+                SYSTEM
+            </span>
+
+
+            <nav class="nav-menu">
+
+                <a
+                    href="settings.html"
+                    class="nav-item">
+
+                    <i class="fa-solid fa-gear"></i>
+
+                    <span>Settings</span>
+
+                </a>
+
+            </nav>
+
+        </div>
+
+
+        <!-- Sidebar Bottom -->
+
+        <div class="sidebar-bottom">
+
+
+            <div class="support-card">
+
+                <div class="support-icon">
+
+                    <i class="fa-solid fa-headset"></i>
+
+                </div>
+
+                <div>
+
+                    <strong>Need Help?</strong>
+
+                    <span>Contact support</span>
+
+                </div>
+
+            </div>
+
+
+           <button
+    class="sidebar-profile"
+    id="sidebarProfileBtn">
+
+    <div class="profile-avatar">
+        A
+    </div>
+
+    <div class="profile-info">
+        <strong>Admin</strong>
+        <span>MAIP Logistics</span>
+    </div>
+
+</button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =========================================
+         MAIN
+    ========================================== -->
+
+    <main class="main-content">
+
+
+        <!-- =====================================
+             TOPBAR
+        ====================================== -->
+
+        <header class="topbar">
+
+
+            <div class="topbar-left">
+
+
+                <button
+                    class="mobile-menu"
+                    id="mobileMenu">
+
+                    <i class="fa-solid fa-bars"></i>
+
+                </button>
+
+
+                <div class="page-heading">
+
+                    <span>OPERATIONS</span>
+
+                    <h1>Command Center</h1>
+
+                </div>
+
+            </div>
+
+
+            <div class="topbar-actions">
+
+
+                <div class="global-search">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="text"
+                        id="globalSearch"
+                        placeholder="Search LR, customer, vehicle...">
+
+                    <kbd>⌘ K</kbd>
+
+                </div>
+
+
+                <button
+                    class="icon-btn"
+                    id="notificationBtn">
+
+                    <i class="fa-regular fa-bell"></i>
+
+                    <span
+                        class="notification-dot"
+                        id="notificationDot">
+                    </span>
+
+                </button>
+
+
+                <button
+                    class="icon-btn"
+                    id="themeToggle">
+
+                    <i class="fa-solid fa-moon"></i>
+
+                </button>
+
+
+                <button
+                    class="user-menu"
+                    id="userMenu">
+
+                    <div class="top-avatar">
+                        A
+                    </div>
+
+                    <div class="user-text">
+
+                        <strong>Admin</strong>
+
+                        <span>Administrator</span>
+
+                    </div>
+
+                    <i class="fa-solid fa-chevron-down"></i>
+
+                </button>
+                <!-- ================= PROFILE DROPDOWN ================= -->
+
+<div class="profile-dropdown" id="profileDropdown">
+
+    <!-- PROFILE HEADER -->
+
+    <div class="profile-dropdown-header">
+
+        <div class="profile-big-avatar">
+            A
+        </div>
+
+        <div class="profile-user-info">
+
+            <strong id="profileName">
+                Admin
+            </strong>
+
+            <span id="profileEmail">
+                Administrator
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- DIVIDER -->
+
+    <div class="profile-divider"></div>
+
+
+    <!-- PROFILE SETTINGS -->
+
+    <a
+        href="profile.html"
+        class="profile-option">
+
+        <i class="fa-solid fa-user"></i>
+
+        <span>
+            Profile Settings
+        </span>
+
+    </a>
+
+
+    <!-- SETTINGS -->
+
+    <a
+        href="settings.html"
+        class="profile-option">
+
+        <i class="fa-solid fa-gear"></i>
+
+        <span>
+            Settings
+        </span>
+
+    </a>
+
+
+    <!-- LOGOUT -->
+
+    <button
+        class="profile-option logout-option"
+        id="logoutBtn">
+
+        <i class="fa-solid fa-right-from-bracket"></i>
+
+        <span>
+            Logout
+        </span>
+
+    </button>
+
+</div>
+
+            </div>
+
+        </header>
+
+
+        <!-- =====================================
+             NOTIFICATION PANEL
+        ====================================== -->
+
+        <div
+            class="notification-panel"
+            id="notificationPanel">
+
+
+            <div class="panel-header">
+
+                <div>
+
+                    <span>UPDATES</span>
+
+                    <h3>Notifications</h3>
+
+                </div>
+
+                <button id="clearNotifications">
+                    Clear
+                </button>
+
+            </div>
+
+
+            <div
+                id="notificationList"
+                class="notification-list">
+
+                <div class="notification-item">
+
+                    <div class="notification-icon success">
+
+                        <i class="fa-solid fa-check"></i>
+
+                    </div>
+
+                    <div>
+
+                        <strong>System Ready</strong>
+
+                        <p>
+                            Logistics dashboard is active.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="notification-item">
+
+                    <div class="notification-icon info">
+
+                        <i class="fa-solid fa-truck"></i>
+
+                    </div>
+
+                    <div>
+
+                        <strong>Fleet Overview</strong>
+
+                        <p>
+                            Vehicle data is synchronized.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================
+             WELCOME HERO
+        ====================================== -->
+
+        <section class="hero-section">
+
+
+            <div class="hero-content">
+
+
+                <div class="hero-eyebrow">
+
+                    <span class="live-dot"></span>
+
+                    LIVE OPERATIONS
+
+                </div>
+
+
+                <h2>
+                    Good Morning, Admin
+                    <span>👋</span>
+                </h2>
+
+
+                <p>
+                    Here's what's happening across
+                    your logistics operations today.
+                </p>
+
+
+                <div class="hero-actions">
+
+
+                    <button
+                        class="hero-btn primary"
+                        id="heroAddLR">
+
+                        <i class="fa-solid fa-plus"></i>
+
+                        Create New LR
+
+                    </button>
+
+
+                    <button
+                        class="hero-btn secondary"
+                        id="heroViewAll">
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                        View All LRs
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="hero-visual">
+
+
+                <div class="orbit orbit-one"></div>
+
+                <div class="orbit orbit-two"></div>
+
+
+                <div class="truck-visual">
+
+                    <i class="fa-solid fa-truck-fast"></i>
+
+                </div>
+
+
+                <div class="floating-stat stat-one">
+
+                    <i class="fa-solid fa-file-circle-check"></i>
+
+                    <div>
+
+                        <strong id="heroLRCount">
+                            0
+                        </strong>
+
+                        <span>Total LRs</span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="floating-stat stat-two">
+
+                    <i class="fa-solid fa-indian-rupee-sign"></i>
+
+                    <div>
+
+                        <strong id="heroRevenue">
+                            ₹0
+                        </strong>
+
+                        <span>Total Revenue</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             KPI CARDS
+        ====================================== -->
+
+        <section class="kpi-grid">
+
+
+            <div class="kpi-card blue">
+
+                <div class="kpi-top">
+
+                    <div class="kpi-icon">
+
+                        <i class="fa-solid fa-file-lines"></i>
+
+                    </div>
+
+                    <span class="kpi-label">
+                        TOTAL LRs
+                    </span>
+
+                </div>
+
+
+                <div class="kpi-value">
+
+                    <strong id="totalLR">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="kpi-footer">
+
+                    <span class="positive">
+                        <i class="fa-solid fa-arrow-up"></i>
+                        Active records
+                    </span>
+
+                    <span>
+                        All time
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="kpi-card green">
+
+                <div class="kpi-top">
+
+                    <div class="kpi-icon">
+
+                        <i class="fa-solid fa-indian-rupee-sign"></i>
+
+                    </div>
+
+                    <span class="kpi-label">
+                        TOTAL REVENUE
+                    </span>
+
+                </div>
+
+
+                <div class="kpi-value">
+
+                    <strong id="totalRevenue">
+                        ₹0
+                    </strong>
+
+                </div>
+
+
+                <div class="kpi-footer">
+
+                    <span class="positive">
+                        <i class="fa-solid fa-chart-line"></i>
+                        Collection
+                    </span>
+
+                    <span>
+                        All time
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="kpi-card orange">
+
+                <div class="kpi-top">
+
+                    <div class="kpi-icon">
+
+                        <i class="fa-solid fa-truck"></i>
+
+                    </div>
+
+                    <span class="kpi-label">
+                        ACTIVE FLEET
+                    </span>
+
+                </div>
+
+
+                <div class="kpi-value">
+
+                    <strong id="activeVehicles">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="kpi-footer">
+
+                    <span class="positive">
+                        <i class="fa-solid fa-circle"></i>
+                        Fleet available
+                    </span>
+
+                    <span>
+                        Vehicles
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="kpi-card red">
+
+                <div class="kpi-top">
+
+                    <div class="kpi-icon">
+
+                        <i class="fa-solid fa-clock"></i>
+
+                    </div>
+
+                    <span class="kpi-label">
+                        PENDING
+                    </span>
+
+                </div>
+
+
+                <div class="kpi-value">
+
+                    <strong id="pendingLR">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="kpi-footer">
+
+                    <span class="warning">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        Needs attention
+                    </span>
+
+                    <span>
+                        LRs
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             TODAY OPERATIONS
+        ====================================== -->
+
+        <section class="section-block">
+
+
+            <div class="section-title-row">
+
+                <div>
+
+                    <span class="mini-label">
+                        TODAY
+                    </span>
+
+                    <h2>
+                        Operations Overview
+                    </h2>
+
+                </div>
+
+
+                <div class="date-pill">
+
+                    <i class="fa-regular fa-calendar"></i>
+
+                    <span id="currentDate">
+                        Loading...
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="operations-grid">
+
+
+                <div class="operation-card">
+
+                    <div class="operation-icon blue">
+
+                        <i class="fa-solid fa-file-circle-plus"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Today's Bookings
+                        </span>
+
+                        <strong id="todayBookings">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="operation-card">
+
+                    <div class="operation-icon green">
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Delivered
+                        </span>
+
+                        <strong id="todayDelivered">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="operation-card">
+
+                    <div class="operation-icon orange">
+
+                        <i class="fa-solid fa-truck-fast"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>
+                            In Transit
+                        </span>
+
+                        <strong id="todayTransit">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="operation-card">
+
+                    <div class="operation-icon purple">
+
+                        <i class="fa-solid fa-indian-rupee-sign"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Today's Revenue
+                        </span>
+
+                        <strong id="todayIncome">
+                            ₹0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             ANALYTICS
+        ====================================== -->
+
+        <section class="analytics-grid">
+
+
+            <div class="analytics-card revenue-card">
+
+
+                <div class="analytics-header">
+
+                    <div>
+
+                        <span class="mini-label">
+                            PERFORMANCE
+                        </span>
+
+                        <h2>Revenue Analytics</h2>
+
+                    </div>
+
+
+                    <div class="chart-badge">
+
+                        <i class="fa-solid fa-chart-line"></i>
+
+                        Revenue
+
+                    </div>
+
+                </div>
+
+
+                <div class="chart-container">
+
+                    <canvas id="revenueChart"></canvas>
+
+                </div>
+
+
+                <div class="revenue-bottom">
+
+
+                    <div>
+
+                        <span>Today</span>
+
+                        <strong id="todayRevenue">
+                            ₹0
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>This Month</span>
+
+                        <strong id="monthlyRevenue">
+                            ₹0
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>Total Collection</span>
+
+                        <strong id="totalCollection">
+                            ₹0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="analytics-card status-card">
+
+
+                <div class="analytics-header">
+
+                    <div>
+
+                        <span class="mini-label">
+                            DISTRIBUTION
+                        </span>
+
+                        <h2>LR Status</h2>
+
+                    </div>
+
+
+                    <button
+                        class="more-btn"
+                        id="statusRefresh">
+
+                        <i class="fa-solid fa-rotate"></i>
+
+                    </button>
+
+                </div>
+
+
+                <div class="status-chart-container">
+
+                    <canvas id="statusChart"></canvas>
+
+                    <div class="chart-center">
+
+                        <strong id="statusTotal">
+                            0
+                        </strong>
+
+                        <span>Total LRs</span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="status-legend">
+
+
+                    <div class="legend-item">
+
+                        <span class="legend-dot delivered"></span>
+
+                        <span>Delivered</span>
+
+                        <strong id="deliveredCount">
+                            0
+                        </strong>
+
+                    </div>
+
+
+                    <div class="legend-item">
+
+                        <span class="legend-dot transit"></span>
+
+                        <span>In Transit</span>
+
+                        <strong id="transitCount">
+                            0
+                        </strong>
+
+                    </div>
+
+
+                    <div class="legend-item">
+
+                        <span class="legend-dot pending"></span>
+
+                        <span>Pending</span>
+
+                        <strong id="pendingCount">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             RECENT LRs
+        ====================================== -->
+
+        <section class="data-card">
+
+
+            <div class="data-header">
+
+
+                <div>
+
+                    <span class="mini-label">
+                        TRANSPORT RECORDS
+                    </span>
+
+                    <h2>Recent Lorry Receipts</h2>
+
+                </div>
+
+
+                <div class="data-actions">
+
+                    <button
+                        class="outline-btn"
+                        id="refreshLR">
+
+                        <i class="fa-solid fa-rotate"></i>
+
+                        Refresh
+
+                    </button>
+
+
+                    <button
+                        class="primary-btn"
+                        id="viewAllLR">
+
+                        View All
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>LR NUMBER</th>
+
+                            <th>CUSTOMER</th>
+
+                            <th>VEHICLE</th>
+
+                            <th>ROUTE</th>
+
+                            <th>DATE</th>
+
+                            <th>FREIGHT</th>
+
+                            <th>STATUS</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="recentLRTable">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <div
+                class="empty-state"
+                id="emptyState"
+                style="display:none;">
+
+                <div class="empty-icon">
+
+                    <i class="fa-solid fa-file-circle-xmark"></i>
+
+                </div>
+
+                <h3>No LRs Found</h3>
+
+                <p>
+                    Create your first Lorry Receipt
+                    to see it here.
+                </p>
+
+                <button
+                    class="primary-btn"
+                    id="emptyAddLR">
+
+                    <i class="fa-solid fa-plus"></i>
+
+                    Create LR
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             BOTTOM GRID
+        ====================================== -->
+
+        <section class="bottom-grid">
+
+
+            <!-- QUICK ACTIONS -->
+
+            <div class="quick-card">
+
+
+                <div class="card-heading">
+
+                    <div>
+
+                        <span class="mini-label">
+                            SHORTCUTS
+                        </span>
+
+                        <h2>Quick Actions</h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="quick-grid">
+
+
+                    <button
+                        class="quick-action"
+                        id="quickAddLR">
+
+                        <div class="quick-icon blue">
+
+                            <i class="fa-solid fa-file-circle-plus"></i>
+
+                        </div>
+
+                        <div>
+
+                            <strong>Add New LR</strong>
+
+                            <span>Create receipt</span>
+
+                        </div>
+
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+                    </button>
+
+
+                    <button
+                        class="quick-action"
+                        id="quickCustomer">
+
+                        <div class="quick-icon purple">
+
+                            <i class="fa-solid fa-user-plus"></i>
+
+                        </div>
+
+                        <div>
+
+                            <strong>Add Customer</strong>
+
+                            <span>New client</span>
+
+                        </div>
+
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+                    </button>
+
+
+                    <button
+                        class="quick-action"
+                        id="quickVehicle">
+
+                        <div class="quick-icon orange">
+
+                            <i class="fa-solid fa-truck"></i>
+
+                        </div>
+
+                        <div>
+
+                            <strong>Add Vehicle</strong>
+
+                            <span>Manage fleet</span>
+
+                        </div>
+
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+                    </button>
+
+
+                    <button
+                        class="quick-action"
+                        id="quickReports">
+
+                        <div class="quick-icon green">
+
+                            <i class="fa-solid fa-chart-column"></i>
+
+                        </div>
+
+                        <div>
+
+                            <strong>View Reports</strong>
+
+                            <span>Business insights</span>
+
+                        </div>
+
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- ACTIVITY -->
+
+            <div class="activity-card">
+
+
+                <div class="card-heading">
+
+                    <div>
+
+                        <span class="mini-label">
+                            TIMELINE
+                        </span>
+
+                        <h2>Recent Activity</h2>
+
+                    </div>
+
+                    <span class="activity-live">
+
+                        <span></span>
+
+                        Live
+
+                    </span>
+
+                </div>
+
+
+                <div
+                    class="activity-list"
+                    id="activityList">
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             FOOTER
+        ====================================== -->
+
+        <footer class="dashboard-footer">
+
+            <span>
+                © 2026 MAIP Logistics
+            </span>
+
+            <span>
+                Digital LR Management System
+            </span>
+
+            <span class="system-status">
+
+                <span></span>
+
+                All systems operational
+
+            </span>
+
+        </footer>
+
+
+    </main>
+
+</div>
+
+
+<!-- Chart.js -->
+
+<script
+    src="https://cdn.jsdelivr.net/npm/chart.js">
+</script>
+
+
+<!-- Premium Dashboard JS -->
+
+<script
+    type="module"
+    src="js/dashboard2.js">
+</script>
+
+
+</body>
+
+</html>

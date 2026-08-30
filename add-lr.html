@@ -2,220 +2,1029 @@
 <html lang="en">
 
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta charset="UTF-8">
+    <title>Create LR | MAIP Logistics</title>
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<title>Add LR | MAIP Logistics</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
 
-<link rel="stylesheet" href="css/add-lr.css">
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
+    <!-- Add LR CSS -->
+    <link rel="stylesheet" href="css/add-lr.css">
 </head>
 
 <body>
 
-<div class="container">
+<div class="app">
 
-    <div class="card">
+    <!-- ================= SIDEBAR ================= -->
 
-        <h1>Add New LR</h1>
+    <aside class="sidebar">
 
-        <p>Create a new Lorry Receipt</p>
-
-       <form id="lrForm">
-
-    <!-- Booking Details -->
-    <div class="section">
-        <h2>Booking Details</h2>
-
-        <div class="grid">
-
-            <div class="input-group">
-                <label>LR Number</label>
-                <input type="text" id="lrNo" placeholder="LR1028" required>
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-truck-fast"></i>
             </div>
 
-            <div class="input-group">
-                <label>Booking Date</label>
-                <input type="date" id="bookingDate" required>
+            <div>
+                <h2>MAIP</h2>
+                <span>LOGISTICS</span>
+            </div>
+        </div>
+
+        <div class="system-status">
+            <span class="status-dot"></span>
+            <div>
+                <strong>System Online</strong>
+                <small>MAIP Transport ERP</small>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="dashboard-premium.html">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="all-lr.html">
+                <i class="fa-solid fa-file-lines"></i>
+                <span>All LRs</span>
+            </a>
+
+            <a href="customers.html">
+                <i class="fa-solid fa-users"></i>
+                <span>Customers</span>
+            </a>
+
+            <a href="vehicles.html">
+                <i class="fa-solid fa-truck"></i>
+                <span>Vehicles</span>
+            </a>
+
+            <a href="reports.html">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Reports</span>
+            </a>
+
+            <a href="settings.html">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="help-box">
+                <div class="help-icon">
+                    <i class="fa-solid fa-headset"></i>
+                </div>
+
+                <div>
+                    <strong>Need Help?</strong>
+                    <small>Contact Admin Support</small>
+                </div>
             </div>
 
-            <div class="input-group">
-    <label>Customer Name</label>
+        </div>
 
-    <select id="customer" required>
+    </aside>
 
-        <option value="">Select Customer</option>
 
-    </select>
+    <!-- ================= MAIN ================= -->
+
+    <main class="main">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button class="mobile-menu" id="mobileMenu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div class="page-title">
+
+                    <span class="eyebrow">
+                        TRANSPORT MANAGEMENT
+                    </span>
+
+                    <h1>Create Lorry Receipt</h1>
+
+                </div>
+
+            </div>
+
+
+            <div class="topbar-right">
+
+                <button class="icon-btn" id="themeBtn" title="Toggle Theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+
+                <div class="profile">
+
+                    <div class="avatar">
+                        A
+                    </div>
+
+                    <div class="profile-info">
+                        <strong>Admin</strong>
+                        <span>MAIP Logistics</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+
+        <div class="content">
+
+            <!-- BACK / ACTION BAR -->
+
+            <div class="action-bar">
+
+                <a href="dashboard-premium.html" class="back-btn">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Dashboard
+                </a>
+
+                <div class="action-right">
+
+                    <button type="button" class="secondary-btn" id="resetBtn">
+                        <i class="fa-solid fa-rotate-left"></i>
+                        Reset
+                    </button>
+
+                    <button type="button" class="secondary-btn" id="printBtn">
+                        <i class="fa-solid fa-print"></i>
+                        Print
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- HERO -->
+
+            <section class="hero-card">
+
+                <div class="hero-icon">
+                    <i class="fa-solid fa-file-circle-plus"></i>
+                </div>
+
+                <div class="hero-text">
+
+                    <span>NEW TRANSPORT RECORD</span>
+
+                    <h2>Generate a New LR</h2>
+
+                    <p>
+                        Enter shipment, customer, vehicle and freight
+                        details to create a professional Lorry Receipt.
+                    </p>
+
+                </div>
+
+                <div class="lr-preview">
+
+                    <span>LR NUMBER</span>
+
+                    <strong id="lrPreview">
+                        Generating...
+                    </strong>
+
+                    <small>
+                        Auto Generated
+                    </small>
+
+                </div>
+
+            </section>
+
+
+            <!-- FORM -->
+
+            <form id="lrForm" autocomplete="off">
+
+
+                <!-- ================= SECTION 1 ================= -->
+
+                <section class="form-section">
+
+                    <div class="section-heading">
+
+                        <div class="section-number">
+                            01
+                        </div>
+
+                        <div>
+                            <span>IDENTIFICATION</span>
+                            <h3>LR & Booking Details</h3>
+                        </div>
+
+                    </div>
+
+                    <div class="form-grid">
+
+                        <div class="field">
+
+                            <label>
+                                LR Number
+                            </label>
+
+                            <div class="input-icon">
+
+                                <i class="fa-solid fa-hashtag"></i>
+
+                                <input
+                                    type="text"
+                                    id="lrNumber"
+                                    readonly
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label>
+                                Booking Date <b>*</b>
+                            </label>
+
+                            <div class="input-icon">
+
+                                <i class="fa-regular fa-calendar"></i>
+
+                                <input
+                                    type="date"
+                                    id="bookingDate"
+                                    required
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label>
+                                Status <b>*</b>
+                            </label>
+
+                            <div class="input-icon">
+
+                                <i class="fa-solid fa-circle-dot"></i>
+
+                                <select id="status" required>
+
+                                    <option value="Pending">
+                                        Pending
+                                    </option>
+
+                                    <option value="In Transit">
+                                        In Transit
+                                    </option>
+
+                                    <option value="Delivered">
+                                        Delivered
+                                    </option>
+
+                                    <option value="Cancelled">
+                                        Cancelled
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label>
+                                LR Type
+                            </label>
+
+                            <div class="input-icon">
+
+                                <i class="fa-solid fa-file-invoice"></i>
+
+                                <select id="lrType">
+
+                                    <option value="Regular">
+                                        Regular
+                                    </option>
+
+                                    <option value="Express">
+                                        Express
+                                    </option>
+
+                                    <option value="Part Load">
+                                        Part Load
+                                    </option>
+
+                                    <option value="Full Load">
+                                        Full Load
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ================= SECTION 2 ================= -->
+
+                <section class="form-section">
+
+                    <div class="section-heading">
+
+                        <div class="section-number">
+                            02
+                        </div>
+
+                        <div>
+                            <span>CUSTOMER</span>
+                            <h3>Consignor & Consignee</h3>
+                        </div>
+
+                    </div>
+
+
+                    <div class="sub-grid">
+
+                        <!-- CONSIGNOR -->
+
+                        <div class="sub-card">
+
+                            <div class="sub-card-title">
+
+                                <div class="mini-icon blue">
+                                    <i class="fa-solid fa-user"></i>
+                                </div>
+
+                                <div>
+                                    <strong>Consignor</strong>
+                                    <span>Sender details</span>
+                                </div>
+
+                            </div>
+
+
+                            <div class="field">
+
+                                <label>
+                                    Customer Name <b>*</b>
+                                </label>
+
+                                <div class="input-icon">
+
+                                    <i class="fa-solid fa-user"></i>
+
+                                    <input
+                                        type="text"
+                                        id="customerName"
+                                        placeholder="Enter customer name"
+                                        required
+                                    >
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="two-fields">
+
+                                <div class="field">
+
+                                    <label>Phone</label>
+
+                                    <div class="input-icon">
+
+                                        <i class="fa-solid fa-phone"></i>
+
+                                        <input
+                                            type="tel"
+                                            id="customerPhone"
+                                            placeholder="Phone number"
+                                        >
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="field">
+
+                                    <label>City</label>
+
+                                    <div class="input-icon">
+
+                                        <i class="fa-solid fa-location-dot"></i>
+
+                                        <input
+                                            type="text"
+                                            id="customerCity"
+                                            placeholder="City"
+                                        >
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="field">
+
+                                <label>Address</label>
+
+                                <textarea
+                                    id="customerAddress"
+                                    placeholder="Customer address"
+                                ></textarea>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- CONSIGNEE -->
+
+                        <div class="sub-card">
+
+                            <div class="sub-card-title">
+
+                                <div class="mini-icon green">
+                                    <i class="fa-solid fa-location-crosshairs"></i>
+                                </div>
+
+                                <div>
+                                    <strong>Consignee</strong>
+                                    <span>Receiver details</span>
+                                </div>
+
+                            </div>
+
+
+                            <div class="field">
+
+                                <label>
+                                    Consignee Name <b>*</b>
+                                </label>
+
+                                <div class="input-icon">
+
+                                    <i class="fa-solid fa-user-check"></i>
+
+                                    <input
+                                        type="text"
+                                        id="consigneeName"
+                                        placeholder="Enter consignee name"
+                                        required
+                                    >
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="two-fields">
+
+                                <div class="field">
+
+                                    <label>Phone</label>
+
+                                    <div class="input-icon">
+
+                                        <i class="fa-solid fa-phone"></i>
+
+                                        <input
+                                            type="tel"
+                                            id="consigneePhone"
+                                            placeholder="Phone number"
+                                        >
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="field">
+
+                                    <label>City</label>
+
+                                    <div class="input-icon">
+
+                                        <i class="fa-solid fa-location-dot"></i>
+
+                                        <input
+                                            type="text"
+                                            id="consigneeCity"
+                                            placeholder="City"
+                                        >
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="field">
+
+                                <label>Address</label>
+
+                                <textarea
+                                    id="consigneeAddress"
+                                    placeholder="Delivery address"
+                                ></textarea>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ================= SECTION 3 ================= -->
+
+                <section class="form-section">
+
+                    <div class="section-heading">
+
+                        <div class="section-number">
+                            03
+                        </div>
+
+                        <div>
+                            <span>ROUTE</span>
+                            <h3>Transportation Details</h3>
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-grid">
+
+                        <div class="field">
+
+                            <label>
+                                Origin <b>*</b>
+                            </label>
+
+                            <div class="input-icon">
+
+                                <i class="fa-solid fa-location-dot"></i>
+
+                                <input
+                                    type="text"
+                                    id="origin"
+                                    placeholder="Loading location"
+                                    required
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label>
+                                Destination <b>*</b>
+                            </label>
+
+                            <div class="input-icon">
+
+                                <i class="fa-solid fa-location-crosshairs"></i>
+
+                                <input
+                                    type="text"
+                                    id="destination"
+                                    placeholder="Delivery location"
+                                    required
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label>
+                                Vehicle Number <b>*</b>
+                            </label>
+
+                            <div class="input-icon">
+
+                                <i class="fa-solid fa-truck"></i>
+
+                                <input
+                                    type="text"
+                                    id="vehicleNumber"
+                                    placeholder="e.g. HR55AB1234"
+                                    required
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label>
+                                Driver Name
+                            </label>
+
+                            <div class="input-icon">
+
+                                <i class="fa-solid fa-id-card"></i>
+
+                                <input
+                                    type="text"
+                                    id="driverName"
+                                    placeholder="Driver name"
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label>
+                                Driver Phone
+                            </label>
+
+                            <div class="input-icon">
+
+                                <i class="fa-solid fa-mobile-screen"></i>
+
+                                <input
+                                    type="tel"
+                                    id="driverPhone"
+                                    placeholder="Driver phone"
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                       
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ================= SECTION 4 ================= -->
+
+                <section class="form-section">
+
+                    <div class="section-heading">
+
+                        <div class="section-number">
+                            04
+                        </div>
+
+                        <div>
+                            <span>CARGO</span>
+                            <h3>Goods & Freight Details</h3>
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-grid">
+
+                        <div class="field">
+
+                            <label>
+                                Material / Goods <b>*</b>
+                            </label>
+
+                            <div class="input-icon">
+
+                                <i class="fa-solid fa-box"></i>
+
+                                <input
+                                    type="text"
+                                    id="goods"
+                                    placeholder="e.g. Electronics, Machinery"
+                                    required
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label>
+                                Quantity
+                            </label>
+
+                            <div class="input-icon">
+
+                                <i class="fa-solid fa-cubes"></i>
+
+                                <input
+                                    type="number"
+                                    id="quantity"
+                                    min="0"
+                                    placeholder="Quantity"
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label>
+                                Weight (KG)
+                            </label>
+
+                            <div class="input-icon">
+
+                                <i class="fa-solid fa-weight-hanging"></i>
+
+                                <input
+                                    type="number"
+                                    id="weight"
+                                    min="0"
+                                    step="0.01"
+                                    placeholder="Weight"
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label>
+                                Freight Amount <b>*</b>
+                            </label>
+
+                            <div class="input-icon">
+
+                                <i class="fa-solid fa-indian-rupee-sign"></i>
+
+                                <input
+                                    type="number"
+                                    id="freight"
+                                    min="0"
+                                    step="0.01"
+                                    placeholder="₹ Freight amount"
+                                    required
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label>
+                                Payment Mode
+                            </label>
+
+                            <div class="input-icon">
+
+                                <i class="fa-solid fa-wallet"></i>
+
+                                <select id="paymentMode">
+
+                                    <option value="To Pay">
+                                        To Pay
+                                    </option>
+
+                                    <option value="Paid">
+                                        Paid
+                                    </option>
+
+                                    <option value="TBB">
+                                        TBB
+                                    </option>
+
+                                    <option value="Credit">
+                                        Credit
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label>
+                                E-Way Bill Number
+                            </label>
+
+                            <div class="input-icon">
+
+                                <i class="fa-solid fa-receipt"></i>
+
+                                <input
+                                    type="text"
+                                    id="ewayBill"
+                                    placeholder="Optional"
+                                >
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="field full-field">
+
+                        <label>
+                            Special Instructions
+                        </label>
+
+                        <textarea
+                            id="instructions"
+                            placeholder="Enter any special handling or delivery instructions..."
+                        ></textarea>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ================= SUMMARY ================= -->
+
+                <section class="summary-section">
+
+                    <div class="summary-left">
+
+                        <div class="summary-icon">
+                            <i class="fa-solid fa-file-shield"></i>
+                        </div>
+
+                        <div>
+
+                            <h3>Ready to Generate LR?</h3>
+
+                            <p>
+                                Review all information before creating
+                                the transport record.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="summary-right">
+
+                        <span>Total Freight</span>
+
+                        <strong id="freightPreview">
+                            ₹0
+                        </strong>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ================= BUTTONS ================= -->
+
+                <div class="form-actions">
+
+                    <button
+                        type="button"
+                        class="cancel-btn"
+                        id="cancelBtn"
+                    >
+                        Cancel
+                    </button>
+
+
+                    <button
+                        type="submit"
+                        class="generate-btn"
+                    >
+
+                        <i class="fa-solid fa-file-circle-check"></i>
+
+                        Generate LR
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </main>
 
 </div>
 
-            <div class="input-group">
-    <label>Vehicle Number</label>
 
-    <select id="vehicle" required>
+<!-- SUCCESS MODAL -->
 
-        <option value="">Select Vehicle</option>
+<div class="modal-overlay" id="successModal">
 
-    </select>
+    <div class="success-modal">
 
-</div>
+        <div class="success-check">
 
-        </div>
-    </div>
-
-    <!-- Driver Details -->
-
-    <div class="section">
-
-        <h2>Driver Details</h2>
-
-        <div class="grid">
-
-            <div class="input-group">
-                <label>Driver Name</label>
-                <input
-    type="text"
-    id="driver"
-    placeholder="Driver Name"
-    readonly>
-            </div>
-
-            <div class="input-group">
-                <label>Driver Mobile</label>
-                <input
-type="tel"
-id="driverMobile"
-placeholder="98XXXXXXXX"
-readonly>
-            </div>
+            <i class="fa-solid fa-check"></i>
 
         </div>
 
-    </div>
+        <span class="success-label">
+            LR CREATED SUCCESSFULLY
+        </span>
 
-    <!-- Route -->
+        <h2>Lorry Receipt Generated</h2>
 
-    <div class="section">
+        <p>
+            Your transport record has been saved successfully.
+        </p>
 
-        <h2>Route Details</h2>
+        <div class="generated-number">
 
-        <div class="grid">
+            <span>LR NUMBER</span>
 
-            <div class="input-group">
-                <label>Origin</label>
-                <input
-type="text"
-id="origin"
-placeholder="Bahadurgarh">
-            </div>
-
-            <div class="input-group">
-                <label>Destination</label>
-                <input
-type="text"
-id="destination"
-placeholder="Rohtak">
-            </div>
+            <strong id="generatedLR">
+                LR-0001
+            </strong>
 
         </div>
 
-    </div>
+        <div class="modal-actions">
 
-    <!-- Shipment -->
+            <button id="modalPrint" class="secondary-btn">
+                <i class="fa-solid fa-print"></i>
+                Print
+            </button>
 
-    <div class="section">
-
-        <h2>Shipment</h2>
-
-        <div class="grid">
-
-            <div class="input-group">
-                <label>Material</label>
-                <input
-type="text"
-id="material"
-placeholder="School Books">
-            </div>
-
-            <div class="input-group">
-                <label>Weight (KG)</label>
-                <input
-type="number"
-id="weight">
-            </div>
+            <button id="modalDashboard" class="generate-btn">
+                <i class="fa-solid fa-chart-line"></i>
+                Dashboard
+            </button>
 
         </div>
-
-    </div>
-
-    <!-- Payment -->
-
-    <div class="section">
-
-        <h2>Payment</h2>
-
-        <div class="grid">
-
-            <div class="input-group">
-                <label>Freight</label>
-                <input
-     type="number"
-       id="freight"
-       placeholder="5000">
-            </div>
-
-            <div class="input-group">
-                <label>Status</label>
-
-                <select id="status">
-
-                    <option>Pending</option>
-                    <option>Transit</option>
-                    <option>Delivered</option>
-
-                </select>
-
-            </div>
-
-        </div>
-
-    </div>
-
-    <!-- Remarks -->
-
-    <div class="section">
-
-        <h2>Remarks</h2>
-
-        <textarea
-id="remarks"
-rows="5"
-placeholder="Write remarks...">
-</textarea>
-
-    </div>
-
-    <button type="submit">
-
-        Save LR
-
-    </button>
-
-</form>
 
     </div>
 
 </div>
+
 
 <script src="js/add-lr.js"></script>
 
 </body>
-
 </html>

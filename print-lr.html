@@ -1,175 +1,70 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Print LR | MAIP Logistics</title>
 
-    <link rel="stylesheet" href="css/print.css">
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
 
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="css/print-lr.css">
 </head>
 
 <body>
 
-<div class="container">
+    <!-- ACTION BAR -->
 
-    <div class="lr-card">
+    <div class="print-toolbar">
 
-        <div class="header">
+        <button
+            class="toolbar-btn back"
+            id="backBtn">
 
-    <h1>MAIP LOGISTICS</h1>
+            <i class="fa-solid fa-arrow-left"></i>
+            Back
 
-    <h2>LORRY RECEIPT (LR)</h2>
+        </button>
 
-    <p>Tikri Border, Bahadurgarh, Haryana</p>
 
-    <p>Phone: +91-XXXXXXXXXX | Email: info@maiplogistics.com</p>
+        <div class="toolbar-title">
 
-</div>
+            <i class="fa-solid fa-file-invoice"></i>
 
-        <div class="details">
-
-            <div class="row">
-                <span>LR Number</span>
-                <strong id="lrNo"></strong>
-            </div>
-
-            <div class="row">
-                <span>Booking Date</span>
-                <strong id="bookingDate"></strong>
-            </div>
-
-            <div class="row">
-                <span>Customer</span>
-                <strong id="customer"></strong>
-            </div>
-
-            <div class="row">
-                <span>Vehicle</span>
-                <strong id="vehicle"></strong>
-            </div>
-
-            <div class="row">
-                <span>Driver</span>
-                <strong id="driver"></strong>
-            </div>
-
-            <div class="row">
-                <span>Driver Mobile</span>
-                <strong id="driverMobile"></strong>
-            </div>
-
-            <div class="row">
-                <span>Origin</span>
-                <strong id="origin"></strong>
-            </div>
-
-            <div class="row">
-                <span>Destination</span>
-                <strong id="destination"></strong>
-            </div>
-
-            <div class="row">
-                <span>Material</span>
-                <strong id="material"></strong>
-            </div>
-
-            <div class="row">
-                <span>Weight</span>
-                <strong id="weight"></strong>
-            </div>
-
-            <div class="row">
-                <span>Freight</span>
-                <strong id="freight"></strong>
-            </div>
-
-            <div class="row">
-                <span>Status</span>
-                <strong id="status"></strong>
-            </div>
-
-            <div class="row">
-                <span>Remarks</span>
-                <strong id="remarks"></strong>
-            </div>
-
-        </div>
-        <div class="goods-table">
-
-    <table>
-
-        <thead>
-
-            <tr>
-
-                <th>Material</th>
-
-                <th>Weight</th>
-
-                <th>Freight</th>
-
-                <th>Status</th>
-
-            </tr>
-
-        </thead>
-
-        <tbody>
-
-            <tr>
-
-                <td id="tableMaterial"></td>
-
-                <td id="tableWeight"></td>
-
-                <td id="tableFreight"></td>
-
-                <td id="tableStatus"></td>
-
-            </tr>
-
-        </tbody>
-
-    </table>
-
-</div>
-
-        <div class="signatures">
-
-            <div>
-                ______________________
-                <br>
-                Driver Signature
-            </div>
-
-            <div>
-                ______________________
-                <br>
-                Receiver Signature
-            </div>
+            <span>
+                LR Preview
+            </span>
 
         </div>
 
-        <div class="buttons">
 
-            <button onclick="window.print()">
+        <div class="toolbar-actions">
 
-                Print LR
+            <button
+                class="toolbar-btn secondary"
+                id="downloadBtn">
+
+                <i class="fa-solid fa-download"></i>
+                Save / Print
 
             </button>
 
-            <button onclick="window.close()">
 
-                Close
+            <button
+                class="toolbar-btn primary"
+                id="printBtn">
+
+                <i class="fa-solid fa-print"></i>
+                Print LR
 
             </button>
 
@@ -177,10 +72,438 @@
 
     </div>
 
-</div>
 
-<script src="js/print.js"></script>
+    <!-- PRINT PAGE -->
+
+    <main class="print-area">
+
+        <section class="lr-paper">
+
+
+            <!-- HEADER -->
+
+            <header class="lr-header">
+
+                <div class="company">
+
+                    <div class="company-logo">
+
+                        <i class="fa-solid fa-truck-fast"></i>
+
+                    </div>
+
+
+                    <div>
+
+                        <h1>
+                            MAIP LOGISTICS
+                        </h1>
+
+                        <p>
+                            TRANSPORT & LOGISTICS SOLUTIONS
+                        </p>
+
+                        <small id="companyAddress">
+                            Reliable • Fast • Secure
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="lr-heading">
+
+                    <span>
+                        LORRY RECEIPT
+                    </span>
+
+                    <strong id="lrNumber">
+                        LR-0000
+                    </strong>
+
+                    <small>
+                        Original Copy
+                    </small>
+
+                </div>
+
+            </header>
+
+
+            <!-- META -->
+
+            <section class="meta-grid">
+
+                <div class="meta-box">
+
+                    <span>
+                        LR NUMBER
+                    </span>
+
+                    <strong id="lrNoMeta">
+                        -
+                    </strong>
+
+                </div>
+
+
+                <div class="meta-box">
+
+                    <span>
+                        BOOKING DATE
+                    </span>
+
+                    <strong id="bookingDate">
+                        -
+                    </strong>
+
+                </div>
+
+
+                <div class="meta-box">
+
+                    <span>
+                        STATUS
+                    </span>
+
+                    <strong id="lrStatus">
+                        Pending
+                    </strong>
+
+                </div>
+
+
+                <div class="meta-box">
+
+                    <span>
+                        VEHICLE NUMBER
+                    </span>
+
+                    <strong id="vehicleNo">
+                        -
+                    </strong>
+
+                </div>
+
+            </section>
+
+
+            <!-- PARTIES -->
+
+            <section class="party-grid">
+
+                <div class="party-box">
+
+                    <div class="box-title">
+
+                        <i class="fa-solid fa-user"></i>
+
+                        CONSIGNOR
+
+                    </div>
+
+                    <h3 id="consignor">
+                        -
+                    </h3>
+
+                    <p id="consignorAddress">
+                        Address not available
+                    </p>
+
+                </div>
+
+
+                <div class="party-box">
+
+                    <div class="box-title">
+
+                        <i class="fa-solid fa-location-dot"></i>
+
+                        CONSIGNEE
+
+                    </div>
+
+                    <h3 id="consignee">
+                        -
+                    </h3>
+
+                    <p id="consigneeAddress">
+                        Address not available
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- ROUTE -->
+
+            <section class="route-section">
+
+                <div class="section-title">
+
+                    <span>
+                        TRANSPORT ROUTE
+                    </span>
+
+                </div>
+
+
+                <div class="route-grid">
+
+                    <div>
+
+                        <small>
+                            ORIGIN
+                        </small>
+
+                        <strong id="origin">
+                            -
+                        </strong>
+
+                    </div>
+
+
+                    <div class="route-arrow">
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </div>
+
+
+                    <div>
+
+                        <small>
+                            DESTINATION
+                        </small>
+
+                        <strong id="destination">
+                            -
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- CARGO -->
+
+            <section class="cargo-section">
+
+                <div class="section-title">
+
+                    <span>
+                        CONSIGNMENT DETAILS
+                    </span>
+
+                </div>
+
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                DESCRIPTION
+                            </th>
+
+                            <th>
+                                QUANTITY
+                            </th>
+
+                            <th>
+                                WEIGHT
+                            </th>
+
+                            <th>
+                                FREIGHT
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        <tr>
+
+                            <td id="goods">
+                                General Goods
+                            </td>
+
+                            <td id="quantity">
+                                -
+                            </td>
+
+                            <td id="weight">
+                                -
+                            </td>
+
+                            <td id="freight">
+                                ₹0
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </section>
+
+
+            <!-- FINANCIAL -->
+
+            <section class="financial-grid">
+
+                <div class="notes">
+
+                    <div class="section-title">
+
+                        <span>
+                            NOTES / REMARKS
+                        </span>
+
+                    </div>
+
+                    <p id="remarks">
+                        Goods received in good condition.
+                    </p>
+
+                </div>
+
+
+                <div class="amount-box">
+
+                    <div>
+
+                        <span>
+                            FREIGHT AMOUNT
+                        </span>
+
+                        <strong id="totalFreight">
+                            ₹0
+                        </strong>
+
+                    </div>
+
+
+                    <div class="amount-line">
+
+                        <span>
+                            Payment Status
+                        </span>
+
+                        <strong id="paymentStatus">
+                            Pending
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- DECLARATION -->
+
+            <section class="declaration">
+
+                <strong>
+                    DECLARATION
+                </strong>
+
+                <p>
+                    The consignor declares that the particulars furnished
+                    above are true and correct. MAIP Logistics shall carry
+                    the consignment as per the agreed transportation terms.
+                </p>
+
+            </section>
+
+
+            <!-- SIGNATURES -->
+
+            <section class="signature-grid">
+
+                <div class="signature">
+
+                    <div class="signature-line"></div>
+
+                    <strong>
+                        Consignor Signature
+                    </strong>
+
+                </div>
+
+
+                <div class="signature">
+
+                    <div class="signature-line"></div>
+
+                    <strong>
+                        Driver Signature
+                    </strong>
+
+                </div>
+
+
+                <div class="signature">
+
+                    <div class="signature-line"></div>
+
+                    <strong>
+                        Authorized Signatory
+                    </strong>
+
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+
+            <footer class="lr-footer">
+
+                <div>
+
+                    <strong>
+                        MAIP LOGISTICS
+                    </strong>
+
+                    <span>
+                        Digital Lorry Receipt
+                    </span>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Generated on
+                    </span>
+
+                    <strong id="generatedDate">
+                        -
+                    </strong>
+
+                </div>
+
+            </footer>
+
+        </section>
+
+    </main>
+
+
+    <script src="js/print-lr.js"></script>
 
 </body>
-
 </html>

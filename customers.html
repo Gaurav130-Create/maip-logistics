@@ -1,73 +1,522 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Customers | MAIP Logistics</title>
 
-    <link rel="stylesheet" href="css/customers.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="css/customers.css">
 </head>
 
 <body>
 
-<div class="container">
+<div class="app">
 
-    <h1>Customer Management</h1>
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
 
-    <form id="customerForm">
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-truck-fast"></i>
+            </div>
 
-        <input
-            type="text"
-            id="customerName"
-            placeholder="Customer Name"
-            required>
+            <div>
+                <h2>MAIP</h2>
+                <span>LOGISTICS</span>
+            </div>
+        </div>
 
-        <input
-            type="text"
-            id="customerPhone"
-            placeholder="Phone Number"
-            required>
+        <div class="system-status">
+            <span class="status-dot"></span>
+            <div>
+                <strong>System Online</strong>
+                <small>Transport ERP</small>
+            </div>
+        </div>
 
-        <input
-            type="text"
-            id="customerCity"
-            placeholder="City"
-            required>
+        <nav>
 
-        <button type="submit">
+            <a href="dashboard-premium.html">
+                <i class="fa-solid fa-chart-line"></i>
+                Dashboard
+            </a>
 
-            Add Customer
+            <a href="all-lr.html">
+                <i class="fa-solid fa-file-lines"></i>
+                All LRs
+            </a>
 
-        </button>
+            <a href="customers.html" class="active">
+                <i class="fa-solid fa-users"></i>
+                Customers
+            </a>
 
-    </form>
+            <a href="vehicles.html">
+                <i class="fa-solid fa-truck"></i>
+                Vehicles
+            </a>
 
-    <table>
+            <a href="reports.html">
+                <i class="fa-solid fa-chart-pie"></i>
+                Reports
+            </a>
 
-        <thead>
+            <a href="settings.html">
+                <i class="fa-solid fa-gear"></i>
+                Settings
+            </a>
 
-            <tr>
+        </nav>
 
-                <th>Name</th>
-                <th>Phone</th>
-                <th>City</th>
-                <th>Action</th>
+        <div class="sidebar-footer">
+            <i class="fa-solid fa-headset"></i>
 
-            </tr>
+            <div>
+                <strong>MAIP Support</strong>
+                <small>System Administrator</small>
+            </div>
+        </div>
 
-        </thead>
+    </aside>
 
-        <tbody id="customerTable">
 
-        </tbody>
+    <!-- MAIN -->
+    <main class="main">
 
-    </table>
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button class="mobile-menu" id="mobileMenu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div>
+                    <span class="eyebrow">CUSTOMER MANAGEMENT</span>
+                    <h1>Customers</h1>
+                </div>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <button class="icon-btn" id="themeBtn">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+
+                <div class="profile">
+
+                    <div class="avatar">A</div>
+
+                    <div>
+                        <strong>Admin</strong>
+                        <small>MAIP Logistics</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <div class="content">
+
+            <!-- HERO -->
+            <section class="hero">
+
+                <div class="hero-main">
+
+                    <div class="hero-icon">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+
+                    <div>
+
+                        <span>CUSTOMER DATABASE</span>
+
+                        <h2>Manage Your Customers</h2>
+
+                        <p>
+                            Add, search and manage all MAIP Logistics customers.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <button class="add-btn" id="addCustomerBtn">
+
+                    <i class="fa-solid fa-user-plus"></i>
+
+                    Add Customer
+
+                </button>
+
+            </section>
+
+
+            <!-- STATS -->
+            <section class="stats">
+
+                <div class="stat-card blue">
+
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+
+                    <div>
+                        <span>Total Customers</span>
+                        <strong id="totalCustomers">0</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card green">
+
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-user-check"></i>
+                    </div>
+
+                    <div>
+                        <span>Active Customers</span>
+                        <strong id="activeCustomers">0</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card purple">
+
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-file-lines"></i>
+                    </div>
+
+                    <div>
+                        <span>Total LRs</span>
+                        <strong id="totalLRs">0</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card orange">
+
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-indian-rupee-sign"></i>
+                    </div>
+
+                    <div>
+                        <span>Total Business</span>
+                        <strong id="totalBusiness">₹0</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- CUSTOMER DATABASE -->
+            <section class="customer-card">
+
+                <div class="card-top">
+
+                    <div>
+                        <span class="eyebrow">DATABASE</span>
+
+                        <h2>Customer Directory</h2>
+                    </div>
+
+                    <span class="record-count" id="resultCount">
+                        0 Customers
+                    </span>
+
+                </div>
+
+
+                <!-- FILTER -->
+                <div class="filters">
+
+                    <div class="search-box">
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                        <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="Search name, phone, email, company...">
+
+                    </div>
+
+
+                    <select id="statusFilter">
+
+                        <option value="">
+                            All Customers
+                        </option>
+
+                        <option value="Active">
+                            Active
+                        </option>
+
+                        <option value="Inactive">
+                            Inactive
+                        </option>
+
+                    </select>
+
+
+                    <button
+                        class="clear-btn"
+                        id="clearFilters">
+
+                        <i class="fa-solid fa-rotate-left"></i>
+
+                        Clear
+
+                    </button>
+
+                </div>
+
+
+                <!-- TABLE -->
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>CUSTOMER</th>
+                                <th>CONTACT</th>
+                                <th>COMPANY</th>
+                                <th>LOCATION</th>
+                                <th>LRs</th>
+                                <th>BUSINESS</th>
+                                <th>STATUS</th>
+                                <th>ACTION</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="customerTable">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <!-- EMPTY -->
+                <div class="empty-state" id="emptyState">
+
+                    <div class="empty-icon">
+                        <i class="fa-solid fa-users-slash"></i>
+                    </div>
+
+                    <h3>No Customers Found</h3>
+
+                    <p>
+                        Add your first customer to start managing your database.
+                    </p>
+
+                    <button
+                        class="add-btn small"
+                        id="emptyAddBtn">
+
+                        <i class="fa-solid fa-user-plus"></i>
+
+                        Add Customer
+
+                    </button>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
 
 </div>
+
+
+<!-- CUSTOMER MODAL -->
+
+<div class="modal-overlay" id="customerModal">
+
+    <div class="modal">
+
+        <div class="modal-header">
+
+            <div>
+
+                <span>CUSTOMER</span>
+
+                <h2 id="modalTitle">
+                    Add Customer
+                </h2>
+
+            </div>
+
+            <button
+                class="close-btn"
+                id="closeModal">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+
+        <form id="customerForm">
+
+            <div class="form-body">
+
+                <div class="form-grid">
+
+                    <div class="field">
+
+                        <label>Customer Name *</label>
+
+                        <input
+                            type="text"
+                            id="customerName"
+                            required
+                            placeholder="Enter customer name">
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label>Company Name</label>
+
+                        <input
+                            type="text"
+                            id="companyName"
+                            placeholder="Company name">
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label>Phone *</label>
+
+                        <input
+                            type="tel"
+                            id="phone"
+                            required
+                            placeholder="Mobile number">
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label>Email</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="Email address">
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label>City</label>
+
+                        <input
+                            type="text"
+                            id="city"
+                            placeholder="City">
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label>Status</label>
+
+                        <select id="customerStatus">
+
+                            <option value="Active">
+                                Active
+                            </option>
+
+                            <option value="Inactive">
+                                Inactive
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>Address</label>
+
+                    <textarea
+                        id="address"
+                        rows="3"
+                        placeholder="Full address"></textarea>
+
+                </div>
+
+            </div>
+
+
+            <div class="modal-footer">
+
+                <button
+                    type="button"
+                    class="secondary-btn"
+                    id="cancelBtn">
+
+                    Cancel
+
+                </button>
+
+                <button
+                    type="submit"
+                    class="primary-btn">
+
+                    <i class="fa-solid fa-floppy-disk"></i>
+
+                    Save Customer
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
 
 <script src="js/customers.js"></script>
 

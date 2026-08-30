@@ -42,7 +42,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
 
         <ul>
 
-            <a href="dashboard.html" class="active">
+            <a href="dashboard-premium.html" class="active">
     <i class="fa-solid fa-chart-line"></i>
     Dashboard
 </a>
@@ -133,13 +133,13 @@ Add LR
 
 </button>
 
-        <button class="action-btn">
+       <button class="action-btn" id="exportExcel">
 
-            <i class="fa-solid fa-file-pdf"></i>
+    <i class="fa-solid fa-file-excel"></i>
 
-            Export
+    Export Excel
 
-        </button>
+</button>
 
         <button class="action-btn">
 
@@ -149,29 +149,48 @@ Add LR
 
         </button>
 
+       
         <button class="icon-btn">
 
-            <i class="fa-regular fa-bell"></i>
+    <i class="fa-regular fa-bell"></i>
 
-        </button>
+</button>
+
+<!-- Notification Panel -->
+<div class="notification-panel" id="notificationPanel">
+
+    <h3>Notifications</h3>
+
+    <ul id="notificationList">
+
+    </ul>
+
+</div>
+
+
+
+</div>
 
         <div class="profile-box">
 
-            <img src="https://ui-avatars.com/api/?name=Admin&background=2563eb&color=fff">
+    <img src="https://ui-avatars.com/api/?name=Admin&background=2563eb&color=fff">
 
-            <div>
+    <div>
+        <strong>Admin</strong>
+        <small>Administrator</small>
+    </div>
 
-                <strong>Admin</strong>
+    <button id="logoutBtn">
+        Logout
+    </button>
 
-                <small>Administrator</small>
-
-            </div>
-
-        </div>
+</div>
 
     </div>
 
-</header>
+    </header>
+
+
 
         <!-- Welcome -->
 
@@ -197,17 +216,69 @@ Add LR
 
         <!-- Cards -->
 
-        <section class="cards">
+      <section class="cards">
 
-           <div class="card">
+    <div class="card">
 
-    <div class="card-top">
+        <div class="card-top">
+            <h3>Total LR</h3>
+            <i class="fa-solid fa-file-lines"></i>
+        </div>
 
-        <h3>Total LR</h3>
+        <h2 id="totalLR">0</h2>
 
-        <i class="fa-solid fa-file-lines"></i>
+        <div class="progress">
+            <span style="width:92%"></span>
+        </div>
 
     </div>
+
+    <div class="card">
+
+        <h3>Pending</h3>
+
+        <h2 id="pendingLR">0</h2>
+
+    </div>
+
+    <div class="card">
+
+        <h3>Delivered</h3>
+
+        <h2 id="deliveredLR">0</h2>
+
+    </div>
+
+    <div class="card">
+
+        <h3>Revenue</h3>
+
+        <h2 id="revenue">₹0</h2>
+
+    </div>
+
+</section>
+
+<section class="charts">
+
+    <div class="chart-card">
+
+        <h3>LR Status Overview</h3>
+
+        <canvas id="statusChart"></canvas>
+
+    </div>
+
+    <div class="chart-card">
+
+        <h3>Monthly Revenue</h3>
+
+        <canvas id="revenueChart"></canvas>
+
+    </div>
+
+</section>
+</class=>
 
     <h2 id="totalLR">0</h2>
 
@@ -255,7 +326,7 @@ Add LR
 
         <a href="#">View All</a>
 
-    </div>
+    </div> </section>
 <section class="revenue-summary">
 
     <div class="summary-card">
@@ -442,7 +513,7 @@ Add LR
 
             <button id="closeModal">
 
-                ×
+                <i class="fa-solid fa-xmark"></i>
 
             </button>
 
@@ -488,7 +559,9 @@ Add LR
 
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="js/dashboard.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script type="module" src="js/dashboard.js"></script>
 </body>
 
 </html>

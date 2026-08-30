@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>View LR | MAIP Logistics</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="css/view-lr.css">
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-logo">
+                <i class="fa-solid fa-truck-fast"></i>
+            </div>
+
+            <div>
+                <h2>MAIP</h2>
+                <span>LOGISTICS</span>
+            </div>
+
+        </div>
+
+        <div class="sidebar-section">
+
+            <span class="section-label">MAIN MENU</span>
+
+            <nav class="nav-menu">
+
+                <a href="dashboard-premium.html" class="nav-item">
+                    <i class="fa-solid fa-table-cells-large"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="all-lr.html" class="nav-item active">
+                    <i class="fa-solid fa-file-lines"></i>
+                    <span>All LRs</span>
+                </a>
+
+                <a href="customers.html" class="nav-item">
+                    <i class="fa-solid fa-users"></i>
+                    <span>Customers</span>
+                </a>
+
+                <a href="vehicles.html" class="nav-item">
+                    <i class="fa-solid fa-truck"></i>
+                    <span>Vehicles</span>
+                </a>
+
+                <a href="reports.html" class="nav-item">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Reports</span>
+                </a>
+
+            </nav>
+
+        </div>
+
+        <div class="sidebar-section">
+
+            <span class="section-label">SYSTEM</span>
+
+            <nav class="nav-menu">
+
+                <a href="settings.html" class="nav-item">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Settings</span>
+                </a>
+
+            </nav>
+
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <div class="support-card">
+
+                <div class="support-icon">
+                    <i class="fa-solid fa-headset"></i>
+                </div>
+
+                <div>
+                    <strong>Need Help?</strong>
+                    <span>Contact support</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button class="mobile-menu" id="mobileMenu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div class="page-heading">
+
+                    <span>TRANSPORT RECORD</span>
+
+                    <h1>View Lorry Receipt</h1>
+
+                </div>
+
+            </div>
+
+            <div class="topbar-actions">
+
+                <button
+                    class="icon-btn"
+                    id="themeToggle">
+
+                    <i class="fa-solid fa-moon"></i>
+
+                </button>
+
+                <button
+                    class="back-btn"
+                    id="dashboardBtn">
+
+                    <i class="fa-solid fa-arrow-left"></i>
+
+                    Dashboard
+
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE -->
+
+        <section class="page-container">
+
+            <!-- HEADER CARD -->
+
+            <div class="lr-header-card">
+
+                <div class="lr-title">
+
+                    <div class="lr-icon">
+                        <i class="fa-solid fa-file-invoice"></i>
+                    </div>
+
+                    <div>
+
+                        <span>DOCUMENT</span>
+
+                        <h2 id="lrNumber">
+                            LR-0000
+                        </h2>
+
+                        <p>
+                            Lorry Receipt Details
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="lr-header-actions">
+
+                    <span
+                        class="status-badge"
+                        id="lrStatus">
+                        Pending
+                    </span>
+
+                    <button
+                        class="action-btn print"
+                        id="printBtn">
+
+                        <i class="fa-solid fa-print"></i>
+                        Print
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- BASIC INFORMATION -->
+
+            <div class="section-card">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span>OVERVIEW</span>
+                        <h3>LR Information</h3>
+                    </div>
+
+                </div>
+
+                <div class="info-grid">
+
+                    <div class="info-item">
+
+                        <span>LR Number</span>
+
+                        <strong id="infoLRNumber">
+                            -
+                        </strong>
+
+                    </div>
+
+                    <div class="info-item">
+
+                        <span>Booking Date</span>
+
+                        <strong id="bookingDate">
+                            -
+                        </strong>
+
+                    </div>
+
+                    <div class="info-item">
+
+                        <span>LR Type</span>
+
+                        <strong id="lrType">
+                            -
+                        </strong>
+
+                    </div>
+
+                    <div class="info-item">
+
+                        <span>Status</span>
+
+                        <strong id="infoStatus">
+                            -
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- CUSTOMER / CONSIGNEE -->
+
+            <div class="two-column">
+
+                <div class="section-card">
+
+                    <div class="section-heading">
+
+                        <div>
+                            <span>CUSTOMER</span>
+                            <h3>Consignor Details</h3>
+                        </div>
+
+                        <div class="heading-icon blue">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+
+                    </div>
+
+                    <div class="detail-list">
+
+                        <div>
+                            <span>Name</span>
+                            <strong id="customerName">-</strong>
+                        </div>
+
+                        <div>
+                            <span>Phone</span>
+                            <strong id="customerPhone">-</strong>
+                        </div>
+
+                        <div>
+                            <span>City</span>
+                            <strong id="customerCity">-</strong>
+                        </div>
+
+                        <div>
+                            <span>Address</span>
+                            <strong id="customerAddress">-</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="section-card">
+
+                    <div class="section-heading">
+
+                        <div>
+                            <span>CONSIGNEE</span>
+                            <h3>Delivery Details</h3>
+                        </div>
+
+                        <div class="heading-icon purple">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+
+                    </div>
+
+                    <div class="detail-list">
+
+                        <div>
+                            <span>Name</span>
+                            <strong id="consigneeName">-</strong>
+                        </div>
+
+                        <div>
+                            <span>Phone</span>
+                            <strong id="consigneePhone">-</strong>
+                        </div>
+
+                        <div>
+                            <span>City</span>
+                            <strong id="consigneeCity">-</strong>
+                        </div>
+
+                        <div>
+                            <span>Address</span>
+                            <strong id="consigneeAddress">-</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ROUTE + VEHICLE -->
+
+            <div class="two-column">
+
+                <div class="section-card">
+
+                    <div class="section-heading">
+
+                        <div>
+                            <span>ROUTE</span>
+                            <h3>Transportation Route</h3>
+                        </div>
+
+                        <div class="heading-icon orange">
+                            <i class="fa-solid fa-route"></i>
+                        </div>
+
+                    </div>
+
+                    <div class="route-box">
+
+                        <div class="route-point">
+
+                            <div class="route-dot"></div>
+
+                            <div>
+                                <span>ORIGIN</span>
+                                <strong id="origin">-</strong>
+                            </div>
+
+                        </div>
+
+                        <div class="route-line"></div>
+
+                        <div class="route-point">
+
+                            <div class="route-dot destination"></div>
+
+                            <div>
+                                <span>DESTINATION</span>
+                                <strong id="destination">-</strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="section-card">
+
+                    <div class="section-heading">
+
+                        <div>
+                            <span>VEHICLE</span>
+                            <h3>Vehicle Details</h3>
+                        </div>
+
+                        <div class="heading-icon green">
+                            <i class="fa-solid fa-truck"></i>
+                        </div>
+
+                    </div>
+
+                    <div class="detail-list">
+
+                        <div>
+                            <span>Vehicle Number</span>
+                            <strong id="vehicleNumber">-</strong>
+                        </div>
+
+                        <div>
+                            <span>Driver</span>
+                            <strong id="driverName">-</strong>
+                        </div>
+
+                        <div>
+                            <span>Driver Phone</span>
+                            <strong id="driverPhone">-</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- CARGO -->
+
+            <div class="section-card">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span>CARGO & PAYMENT</span>
+                        <h3>Shipment Information</h3>
+                    </div>
+
+                </div>
+
+                <div class="info-grid cargo-grid">
+
+                    <div class="info-item">
+
+                        <span>Goods</span>
+
+                        <strong id="goods">
+                            -
+                        </strong>
+
+                    </div>
+
+                    <div class="info-item">
+
+                        <span>Quantity</span>
+
+                        <strong id="quantity">
+                            -
+                        </strong>
+
+                    </div>
+
+                    <div class="info-item">
+
+                        <span>Weight</span>
+
+                        <strong id="weight">
+                            -
+                        </strong>
+
+                    </div>
+
+                    <div class="info-item highlight">
+
+                        <span>Freight</span>
+
+                        <strong id="freight">
+                            ₹0
+                        </strong>
+
+                    </div>
+
+                    <div class="info-item">
+
+                        <span>Payment Mode</span>
+
+                        <strong id="paymentMode">
+                            -
+                        </strong>
+
+                    </div>
+
+                    <div class="info-item">
+
+                        <span>E-Way Bill</span>
+
+                        <strong id="ewayBill">
+                            -
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- INSTRUCTIONS -->
+
+            <div class="section-card">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span>ADDITIONAL INFORMATION</span>
+                        <h3>Special Instructions</h3>
+                    </div>
+
+                </div>
+
+                <div
+                    class="instructions"
+                    id="instructions">
+
+                    No special instructions provided.
+
+                </div>
+
+            </div>
+
+
+            <!-- FOOTER ACTIONS -->
+
+            <div class="bottom-actions">
+
+                <button
+                    class="secondary-btn"
+                    id="backBtn">
+
+                    <i class="fa-solid fa-arrow-left"></i>
+
+                    Back to LRs
+
+                </button>
+
+                <button
+                    class="primary-btn"
+                    id="bottomPrintBtn">
+
+                    <i class="fa-solid fa-print"></i>
+
+                    Print LR
+
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script src="js/view-lr.js"></script>
+
+</body>
+
+</html>

@@ -1,74 +1,679 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Vehicle Management | MAIP Logistics</title>
+    <title>Vehicles | MAIP Logistics</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
     <link rel="stylesheet" href="css/vehicles.css">
-
 </head>
 
 <body>
 
-<div class="container">
+<div class="app">
 
-    <h1>Vehicle Management</h1>
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
 
-    <form id="vehicleForm">
+        <div class="brand">
 
-        <input
-            type="text"
-            id="vehicleNumber"
-            placeholder="Vehicle Number"
-            required>
+            <div class="brand-icon">
+                <i class="fa-solid fa-truck-fast"></i>
+            </div>
 
-        <input
-            type="text"
-            id="driverName"
-            placeholder="Driver Name"
-            required>
+            <div>
+                <h2>MAIP</h2>
+                <span>LOGISTICS</span>
+            </div>
 
-        <input
-            type="text"
-            id="driverMobile"
-            placeholder="Driver Mobile"
-            required>
+        </div>
 
-        <button type="submit">
 
-            Add Vehicle
+        <div class="system-status">
 
-        </button>
+            <span class="status-dot"></span>
 
-    </form>
+            <div>
+                <strong>System Online</strong>
+                <small>Transport ERP</small>
+            </div>
 
-    <table>
+        </div>
 
-        <thead>
 
-            <tr>
+        <nav>
 
-                <th>Vehicle</th>
-                <th>Driver</th>
-                <th>Mobile</th>
-                <th>Action</th>
+            <a href="dashboard-premium.html">
+                <i class="fa-solid fa-chart-line"></i>
+                Dashboard
+            </a>
 
-            </tr>
+            <a href="all-lr.html">
+                <i class="fa-solid fa-file-lines"></i>
+                All LRs
+            </a>
 
-        </thead>
+            <a href="customers.html">
+                <i class="fa-solid fa-users"></i>
+                Customers
+            </a>
 
-        <tbody id="vehicleTable"></tbody>
+            <a href="vehicles.html" class="active">
+                <i class="fa-solid fa-truck"></i>
+                Vehicles
+            </a>
 
-    </table>
+            <a href="reports.html">
+                <i class="fa-solid fa-chart-pie"></i>
+                Reports
+            </a>
+
+            <a href="settings.html">
+                <i class="fa-solid fa-gear"></i>
+                Settings
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-footer">
+
+            <i class="fa-solid fa-headset"></i>
+
+            <div>
+                <strong>MAIP Support</strong>
+                <small>System Administrator</small>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+    <main class="main">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button
+                    class="mobile-menu"
+                    id="mobileMenu">
+
+                    <i class="fa-solid fa-bars"></i>
+
+                </button>
+
+                <div>
+
+                    <span class="eyebrow">
+                        FLEET MANAGEMENT
+                    </span>
+
+                    <h1>Vehicles</h1>
+
+                </div>
+
+            </div>
+
+
+            <div class="topbar-right">
+
+                <button
+                    class="icon-btn"
+                    id="themeBtn">
+
+                    <i class="fa-solid fa-moon"></i>
+
+                </button>
+
+
+                <div class="profile">
+
+                    <div class="avatar">
+                        A
+                    </div>
+
+                    <div>
+
+                        <strong>Admin</strong>
+
+                        <small>
+                            MAIP Logistics
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <div class="content">
+
+
+            <!-- HERO -->
+            <section class="hero">
+
+                <div class="hero-main">
+
+                    <div class="hero-icon">
+                        <i class="fa-solid fa-truck-moving"></i>
+                    </div>
+
+                    <div>
+
+                        <span>FLEET DATABASE</span>
+
+                        <h2>
+                            Manage Your Fleet
+                        </h2>
+
+                        <p>
+                            Track vehicles, drivers and fleet availability.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    class="add-btn"
+                    id="addVehicleBtn">
+
+                    <i class="fa-solid fa-plus"></i>
+
+                    Add Vehicle
+
+                </button>
+
+            </section>
+
+
+            <!-- STATS -->
+            <section class="stats">
+
+                <div class="stat-card blue">
+
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-truck"></i>
+                    </div>
+
+                    <div>
+
+                        <span>Total Vehicles</span>
+
+                        <strong id="totalVehicles">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card green">
+
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+
+                    <div>
+
+                        <span>Available</span>
+
+                        <strong id="availableVehicles">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card purple">
+
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-road"></i>
+                    </div>
+
+                    <div>
+
+                        <span>On Trip</span>
+
+                        <strong id="onTripVehicles">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card orange">
+
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-screwdriver-wrench"></i>
+                    </div>
+
+                    <div>
+
+                        <span>Maintenance</span>
+
+                        <strong id="maintenanceVehicles">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- DATABASE -->
+            <section class="vehicle-card">
+
+                <div class="card-top">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            FLEET DATABASE
+                        </span>
+
+                        <h2>
+                            Vehicle Directory
+                        </h2>
+
+                    </div>
+
+
+                    <span
+                        class="record-count"
+                        id="resultCount">
+
+                        0 Vehicles
+
+                    </span>
+
+                </div>
+
+
+                <!-- FILTERS -->
+                <div class="filters">
+
+                    <div class="search-box">
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                        <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="Search vehicle, driver, type...">
+
+                    </div>
+
+
+                    <select id="statusFilter">
+
+                        <option value="">
+                            All Status
+                        </option>
+
+                        <option value="Available">
+                            Available
+                        </option>
+
+                        <option value="On Trip">
+                            On Trip
+                        </option>
+
+                        <option value="Maintenance">
+                            Maintenance
+                        </option>
+
+                        <option value="Inactive">
+                            Inactive
+                        </option>
+
+                    </select>
+
+
+                    <button
+                        class="clear-btn"
+                        id="clearFilters">
+
+                        <i class="fa-solid fa-rotate-left"></i>
+
+                        Clear
+
+                    </button>
+
+                </div>
+
+
+                <!-- TABLE -->
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>VEHICLE</th>
+                                <th>DRIVER</th>
+                                <th>TYPE</th>
+                                <th>CAPACITY</th>
+                                <th>PHONE</th>
+                                <th>STATUS</th>
+                                <th>ACTION</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="vehicleTable">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <!-- EMPTY -->
+                <div
+                    class="empty-state"
+                    id="emptyState">
+
+                    <div class="empty-icon">
+
+                        <i class="fa-solid fa-truck-ramp-box"></i>
+
+                    </div>
+
+                    <h3>
+                        No Vehicles Found
+                    </h3>
+
+                    <p>
+                        Add your first vehicle to start managing your fleet.
+                    </p>
+
+                    <button
+                        class="add-btn small"
+                        id="emptyAddBtn">
+
+                        <i class="fa-solid fa-plus"></i>
+
+                        Add Vehicle
+
+                    </button>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
 
 </div>
+
+
+<!-- VEHICLE MODAL -->
+
+<div
+    class="modal-overlay"
+    id="vehicleModal">
+
+    <div class="modal">
+
+        <div class="modal-header">
+
+            <div>
+
+                <span>FLEET RECORD</span>
+
+                <h2 id="modalTitle">
+                    Add Vehicle
+                </h2>
+
+            </div>
+
+
+            <button
+                class="close-btn"
+                id="closeModal">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+
+        <form id="vehicleForm">
+
+            <div class="form-body">
+
+                <div class="form-grid">
+
+                    <div class="field">
+
+                        <label>
+                            Vehicle Number *
+                        </label>
+
+                        <input
+                            type="text"
+                            id="vehicleNumber"
+                            required
+                            placeholder="e.g. HR55AB1234">
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label>
+                            Vehicle Type *
+                        </label>
+
+                        <select
+                            id="vehicleType"
+                            required>
+
+                            <option value="">
+                                Select Type
+                            </option>
+
+                            <option value="Truck">
+                                Truck
+                            </option>
+
+                            <option value="Trailer">
+                                Trailer
+                            </option>
+
+                            <option value="Tata 407">
+                                Tata 407
+                            </option>
+
+                            <option value="Pickup">
+                                Pickup
+                            </option>
+
+                            <option value="Container">
+                                Container
+                            </option>
+
+                            <option value="LCV">
+                                LCV
+                            </option>
+
+                            <option value="Other">
+                                Other
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label>
+                            Driver Name *
+                        </label>
+
+                        <input
+                            type="text"
+                            id="driverName"
+                            required
+                            placeholder="Driver name">
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label>
+                            Driver Phone
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="driverPhone"
+                            placeholder="Driver mobile">
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label>
+                            Capacity
+                        </label>
+
+                        <input
+                            type="text"
+                            id="capacity"
+                            placeholder="e.g. 10 Ton">
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label>
+                            Status
+                        </label>
+
+                        <select id="vehicleStatus">
+
+                            <option value="Available">
+                                Available
+                            </option>
+
+                            <option value="On Trip">
+                                On Trip
+                            </option>
+
+                            <option value="Maintenance">
+                                Maintenance
+                            </option>
+
+                            <option value="Inactive">
+                                Inactive
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label>
+                            Registration Date
+                        </label>
+
+                        <input
+                            type="date"
+                            id="registrationDate">
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label>
+                            Insurance Expiry
+                        </label>
+
+                        <input
+                            type="date"
+                            id="insuranceExpiry">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="modal-footer">
+
+                <button
+                    type="button"
+                    class="secondary-btn"
+                    id="cancelBtn">
+
+                    Cancel
+
+                </button>
+
+
+                <button
+                    type="submit"
+                    class="primary-btn">
+
+                    <i class="fa-solid fa-floppy-disk"></i>
+
+                    Save Vehicle
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
 
 <script src="js/vehicles.js"></script>
 
 </body>
-
 </html>

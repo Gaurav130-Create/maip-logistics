@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Reports | MAIP Logistics</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+
+    <link rel="stylesheet" href="css/reports.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                <i class="fa-solid fa-truck-fast"></i>
+            </div>
+
+            <div>
+                <h2>MAIP</h2>
+                <span>LOGISTICS</span>
+            </div>
+
+        </div>
+
+
+        <div class="system-status">
+
+            <span class="status-dot"></span>
+
+            <div>
+                <strong>System Online</strong>
+                <small>Transport ERP</small>
+            </div>
+
+        </div>
+
+
+        <nav>
+
+            <a href="dashboard-premium.html">
+                <i class="fa-solid fa-chart-line"></i>
+                Dashboard
+            </a>
+
+            <a href="all-lr.html">
+                <i class="fa-solid fa-file-lines"></i>
+                All LRs
+            </a>
+
+            <a href="customers.html">
+                <i class="fa-solid fa-users"></i>
+                Customers
+            </a>
+
+            <a href="vehicles.html">
+                <i class="fa-solid fa-truck"></i>
+                Vehicles
+            </a>
+
+            <a href="reports.html" class="active">
+                <i class="fa-solid fa-chart-pie"></i>
+                Reports
+            </a>
+
+            <a href="settings.html">
+                <i class="fa-solid fa-gear"></i>
+                Settings
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-footer">
+
+            <i class="fa-solid fa-headset"></i>
+
+            <div>
+                <strong>MAIP Support</strong>
+                <small>System Administrator</small>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button
+                    class="mobile-menu"
+                    id="mobileMenu">
+
+                    <i class="fa-solid fa-bars"></i>
+
+                </button>
+
+                <div>
+
+                    <span class="eyebrow">
+                        BUSINESS INTELLIGENCE
+                    </span>
+
+                    <h1>Reports & Analytics</h1>
+
+                </div>
+
+            </div>
+
+
+            <div class="topbar-right">
+
+                <button
+                    class="icon-btn"
+                    id="themeBtn">
+
+                    <i class="fa-solid fa-moon"></i>
+
+                </button>
+
+
+                <div class="profile">
+
+                    <div class="avatar">
+                        A
+                    </div>
+
+                    <div>
+
+                        <strong>Admin</strong>
+
+                        <small>
+                            MAIP Logistics
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <div class="content">
+
+
+            <!-- HERO -->
+
+            <section class="hero">
+
+                <div class="hero-main">
+
+                    <div class="hero-icon">
+
+                        <i class="fa-solid fa-chart-column"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>
+                            BUSINESS OVERVIEW
+                        </span>
+
+                        <h2>
+                            Logistics Performance
+                        </h2>
+
+                        <p>
+                            Analyze your LR operations, revenue and fleet performance.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    class="export-btn"
+                    id="exportReport">
+
+                    <i class="fa-solid fa-file-excel"></i>
+
+                    Export Report
+
+                </button>
+
+            </section>
+
+
+            <!-- DATE FILTER -->
+
+            <section class="report-filter">
+
+                <div>
+
+                    <span class="filter-label">
+                        REPORT PERIOD
+                    </span>
+
+                    <h3>
+                        Select Date Range
+                    </h3>
+
+                </div>
+
+
+                <div class="date-controls">
+
+                    <div>
+
+                        <label>From</label>
+
+                        <input
+                            type="date"
+                            id="fromDate">
+
+                    </div>
+
+
+                    <div>
+
+                        <label>To</label>
+
+                        <input
+                            type="date"
+                            id="toDate">
+
+                    </div>
+
+
+                    <button
+                        class="apply-btn"
+                        id="applyFilter">
+
+                        Apply
+
+                    </button>
+
+
+                    <button
+                        class="reset-btn"
+                        id="resetFilter">
+
+                        Reset
+
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- KPI -->
+
+            <section class="stats">
+
+                <div class="stat-card blue">
+
+                    <div class="stat-icon">
+
+                        <i class="fa-solid fa-file-lines"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>Total LRs</span>
+
+                        <strong id="reportTotalLR">
+                            0
+                        </strong>
+
+                        <small>
+                            All shipments
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card green">
+
+                    <div class="stat-icon">
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>Delivered</span>
+
+                        <strong id="reportDelivered">
+                            0
+                        </strong>
+
+                        <small>
+                            Completed LRs
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card orange">
+
+                    <div class="stat-icon">
+
+                        <i class="fa-solid fa-clock"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>Pending</span>
+
+                        <strong id="reportPending">
+                            0
+                        </strong>
+
+                        <small>
+                            Awaiting delivery
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card purple">
+
+                    <div class="stat-icon">
+
+                        <i class="fa-solid fa-indian-rupee-sign"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>Total Revenue</span>
+
+                        <strong id="reportRevenue">
+                            ₹0
+                        </strong>
+
+                        <small>
+                            Freight collected
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- CHART GRID -->
+
+            <section class="chart-grid">
+
+
+                <!-- REVENUE -->
+
+                <div class="chart-card large">
+
+                    <div class="chart-header">
+
+                        <div>
+
+                            <span class="eyebrow">
+                                FINANCIAL
+                            </span>
+
+                            <h2>
+                                Revenue Overview
+                            </h2>
+
+                        </div>
+
+
+                        <div class="chart-value">
+
+                            <span>
+                                Total
+                            </span>
+
+                            <strong id="chartRevenue">
+                                ₹0
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="chart-container">
+
+                        <canvas
+                            id="revenueChart">
+                        </canvas>
+
+                    </div>
+
+                </div>
+
+
+                <!-- STATUS -->
+
+                <div class="chart-card">
+
+                    <div class="chart-header">
+
+                        <div>
+
+                            <span class="eyebrow">
+                                OPERATIONS
+                            </span>
+
+                            <h2>
+                                LR Status
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="donut-container">
+
+                        <canvas
+                            id="statusChart">
+                        </canvas>
+
+                    </div>
+
+
+                    <div class="status-summary">
+
+                        <div>
+
+                            <span class="dot delivered"></span>
+
+                            <p>
+                                Delivered
+                            </p>
+
+                            <strong id="statusDelivered">
+                                0
+                            </strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <span class="dot transit"></span>
+
+                            <p>
+                                Transit
+                            </p>
+
+                            <strong id="statusTransit">
+                                0
+                            </strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <span class="dot pending"></span>
+
+                            <p>
+                                Pending
+                            </p>
+
+                            <strong id="statusPending">
+                                0
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- SECOND ROW -->
+
+            <section class="bottom-grid">
+
+
+                <!-- MONTHLY -->
+
+                <div class="chart-card">
+
+                    <div class="chart-header">
+
+                        <div>
+
+                            <span class="eyebrow">
+                                PERFORMANCE
+                            </span>
+
+                            <h2>
+                                Monthly LRs
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="chart-container small-chart">
+
+                        <canvas
+                            id="monthlyChart">
+                        </canvas>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TOP CUSTOMERS -->
+
+                <div class="chart-card">
+
+                    <div class="chart-header">
+
+                        <div>
+
+                            <span class="eyebrow">
+                                CUSTOMERS
+                            </span>
+
+                            <h2>
+                                Top Customers
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        class="customer-ranking"
+                        id="customerRanking">
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- REPORT TABLE -->
+
+            <section class="report-table-card">
+
+                <div class="table-header">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            TRANSACTION REPORT
+                        </span>
+
+                        <h2>
+                            LR Performance
+                        </h2>
+
+                    </div>
+
+
+                    <span
+                        class="record-count"
+                        id="recordCount">
+
+                        0 Records
+
+                    </span>
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>LR NO.</th>
+                                <th>CUSTOMER</th>
+                                <th>VEHICLE</th>
+                                <th>DATE</th>
+                                <th>STATUS</th>
+                                <th>FREIGHT</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="reportTable">
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<script src="js/reports.js"></script>
+
+</body>
+</html>

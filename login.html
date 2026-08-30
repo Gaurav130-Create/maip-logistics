@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | MAIP Logistics</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="css/login.css">
+</head>
+
+<body>
+
+    <div class="login-page">
+
+        <!-- LEFT PANEL -->
+
+        <section class="login-visual">
+
+            <div class="visual-bg"></div>
+
+            <a href="index.html" class="brand">
+
+                <div class="brand-icon">
+                    <i class="fa-solid fa-truck-fast"></i>
+                </div>
+
+                <div>
+                    <strong>MAIP</strong>
+                    <span>LOGISTICS</span>
+                </div>
+
+            </a>
+
+
+            <div class="visual-content">
+
+                <span class="eyebrow">
+                    DIGITAL LOGISTICS PLATFORM
+                </span>
+
+                <h1>
+                    Your entire
+                    <span>transport operation</span>
+                    in one place.
+                </h1>
+
+                <p>
+                    Create LRs, manage customers, track vehicles,
+                    analyze revenue and keep your logistics records
+                    organized.
+                </p>
+
+
+                <div class="visual-features">
+
+                    <div>
+                        <i class="fa-solid fa-file-invoice"></i>
+
+                        <div>
+                            <strong>Digital LR Management</strong>
+                            <small>Create and manage LRs instantly</small>
+                        </div>
+                    </div>
+
+
+                    <div>
+                        <i class="fa-solid fa-chart-line"></i>
+
+                        <div>
+                            <strong>Real-time Insights</strong>
+                            <small>Monitor your transport business</small>
+                        </div>
+                    </div>
+
+
+                    <div>
+                        <i class="fa-solid fa-shield-halved"></i>
+
+                        <div>
+                            <strong>Secure Access</strong>
+                            <small>Your business data stays protected</small>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="visual-footer">
+
+                <span>
+                    <i class="fa-solid fa-location-dot"></i>
+                    Bahadurgarh, Haryana
+                </span>
+
+                <span>
+                    <i class="fa-solid fa-circle-check"></i>
+                    System Ready
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- RIGHT PANEL -->
+
+        <section class="login-panel">
+
+            <div class="login-container">
+
+                <a href="index.html" class="mobile-brand">
+
+                    <div class="brand-icon">
+                        <i class="fa-solid fa-truck-fast"></i>
+                    </div>
+
+                    <div>
+                        <strong>MAIP</strong>
+                        <span>LOGISTICS</span>
+                    </div>
+
+                </a>
+
+
+                <div class="login-heading">
+
+                    <span class="eyebrow">
+                        SECURE ACCESS
+                    </span>
+
+                    <h2>
+                        Welcome back.
+                    </h2>
+
+                    <p>
+                        Sign in to access your logistics dashboard.
+                    </p>
+
+                </div>
+
+
+                <!-- ERROR / SUCCESS -->
+
+                <div
+                    class="message"
+                    id="messageBox">
+
+                </div>
+
+
+                <!-- FORM -->
+
+                <form id="loginForm">
+
+                    <div class="form-group">
+
+                        <label for="email">
+                            Email Address
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-regular fa-envelope"></i>
+
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="admin@example.com"
+                                autocomplete="email"
+                                required>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <div class="password-label">
+
+                            <label for="password">
+                                Password
+                            </label>
+
+                            <a href="#" id="forgotPassword">
+                                Forgot password?
+                            </a>
+
+                        </div>
+
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-lock"></i>
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required>
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                id="togglePassword"
+                                aria-label="Show password">
+
+                                <i class="fa-regular fa-eye"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-options">
+
+                        <label class="remember">
+
+                            <input
+                                type="checkbox"
+                                id="rememberMe">
+
+                            <span>
+                                Remember me
+                            </span>
+
+                        </label>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="login-submit"
+                        id="loginBtn">
+
+                        <span id="loginBtnText">
+                            Sign In
+                        </span>
+
+                        <i
+                            class="fa-solid fa-arrow-right"
+                            id="loginBtnIcon"></i>
+
+                        <span
+                            class="loader"
+                            id="loginLoader">
+                        </span>
+
+                    </button>
+
+                </form>
+
+
+                <!-- SECURITY -->
+
+                <div class="security-note">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                    <div>
+
+                        <strong>
+                            Secure Login
+                        </strong>
+
+                        <span>
+                            Protected by Firebase Authentication
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="back-home">
+
+                    <a href="index.html">
+
+                        <i class="fa-solid fa-arrow-left"></i>
+
+                        Back to MAIP Logistics
+
+                    </a>
+
+                </div>
+
+
+                <div class="copyright">
+
+                    © 2026 MAIP Logistics
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <script type="module" src="js/login.js"></script>
+
+</body>
+
+</html>

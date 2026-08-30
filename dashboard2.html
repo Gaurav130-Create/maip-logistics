@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Dashboard | MAIP Logistics</title>
+
+<link rel="preconnect"
+href="https://fonts.googleapis.com">
+
+<link rel="preconnect"
+href="https://fonts.gstatic.com"
+crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<link rel="stylesheet"
+href="css/dashboard.css">
+<link rel="stylesheet" href="css/responsive.css">
+
+</head>
+
+<body>
+
+<div class="dashboard">
+    <aside class="sidebar">
+
+    <div class="logo">
+
+        <i class="fa-solid fa-truck-fast"></i>
+
+        <h2>MAIP</h2>
+
+    </div>
+
+    <nav>
+
+        <a href="dashboard-premium.html" class="active">
+
+    <i class="fa-solid fa-chart-line"></i>
+    <span>Dashboard</span>
+</a>
+
+<a href="all-lr.html" class="sidebar-link">
+    <i class="fa-solid fa-file-lines"></i>
+    <span>All LRs</span>
+</a>
+
+<a href="customers.html">
+    <i class="fa-solid fa-users"></i>
+    <span>Customers</span>
+</a>
+
+<a href="vehicles.html">
+    <i class="fa-solid fa-truck"></i>
+    <span>Vehicles</span>
+</a>
+
+<a href="reports.html">
+    <i class="fa-solid fa-chart-pie"></i>
+    <span>Reports</span>
+</a>
+
+<a href="settings.html">
+    <i class="fa-solid fa-gear"></i>
+    <span>Settings</span>
+</a>
+    </nav>
+
+</aside>
+
+<main class="main-content">
+    <header class="topbar">
+        <button class="menu-toggle" id="menuToggle">
+
+    <i class="fa-solid fa-bars"></i>
+
+</button>
+
+    <div class="search-box">
+
+        <i class="fa-solid fa-magnifying-glass"></i>
+
+        <input
+            type="text"
+            placeholder="Search LR, Customer, Vehicle">
+
+    </div>
+
+    <div class="topbar-right">
+
+       <button class="btn secondary" id="exportBtn">
+
+    <i class="fa-solid fa-download"></i>
+
+    Export
+
+</button>
+
+        <button class="btn primary" id="topAddBtn">
+
+    <i class="fa-solid fa-plus"></i>
+
+    Add LR
+
+</button>
+
+        <div class="notification" id="notificationBtn">
+
+    <i class="fa-regular fa-bell"></i>
+
+    <span class="badge">3</span>
+
+</div>
+        <div class="notification-panel" id="notificationPanel">
+
+    <div class="notification-header">
+
+        <h3>Notifications</h3>
+
+        <button id="clearNotifications">
+            Clear All
+        </button>
+
+    </div>
+
+    <div id="notificationList">
+
+        <div class="notification-item">
+
+            <i class="fa-solid fa-circle-check success"></i>
+
+            <div>
+
+                <p>LR001 Delivered Successfully</p>
+
+                <small>10 minutes ago</small>
+
+            </div>
+
+        </div>
+
+        <div class="notification-item">
+
+            <i class="fa-solid fa-truck-moving primary"></i>
+
+            <div>
+
+                <p>Vehicle HR55AB1234 Assigned</p>
+
+                <small>30 minutes ago</small>
+
+            </div>
+
+        </div>
+
+        <div class="notification-item">
+
+            <i class="fa-solid fa-user-plus warning"></i>
+
+            <div>
+
+                <p>New Customer Added</p>
+
+                <small>Today</small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<button class="theme-toggle" id="themeToggle">
+
+    <i class="fa-solid fa-moon"></i>
+
+</button>
+
+
+        <div class="profile" id="profileBtn">
+
+            <div class="avatar">
+                A
+            </div>
+            <div class="profile-menu" id="profileMenu">
+
+    <a href="#">
+        <i class="fa-solid fa-user"></i>
+        My Profile
+    </a>
+
+    <a href="#">
+        <i class="fa-solid fa-building"></i>
+        Company Profile
+    </a>
+
+    <a href="#">
+        <i class="fa-solid fa-key"></i>
+        Change Password
+    </a>
+
+    <hr>
+
+    <a href="#" id="logoutBtn">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        Logout
+    </a>
+
+</div>
+
+            <div>
+
+                <h4>Admin</h4>
+
+                <small>MAIP Logistics</small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+<section class="welcome">
+
+    <div class="welcome-text">
+
+        <h1>Good Morning, Admin 👋</h1>
+
+        <p>
+            Welcome back to MAIP Logistics Dashboard.
+            Manage your transport operations efficiently.
+        </p>
+
+    </div>
+
+    <div class="today-card">
+
+        <h4>Today's Date</h4>
+
+        <h2 id="currentDate">Loading...</h2>
+
+    </div>
+
+</section>
+<section class="stats-bar">
+
+    <div class="stat-box">
+
+        <i class="fa-solid fa-file-circle-plus"></i>
+
+        <div>
+
+            <h2 id="todayBookings">24</h2>
+
+            <p>Today's Bookings</p>
+
+        </div>
+
+    </div>
+
+    <div class="stat-box">
+
+        <i class="fa-solid fa-circle-check"></i>
+
+        <div>
+
+            <h2 id="todayDelivered">18</h2>
+
+            <p>Delivered Today</p>
+
+        </div>
+
+    </div>
+
+    <div class="stat-box">
+
+        <i class="fa-solid fa-truck-fast"></i>
+
+        <div>
+
+            <h2 id="todayTransit">5</h2>
+
+            <p>In Transit</p>
+
+        </div>
+
+    </div>
+
+    <div class="stat-box">
+
+        <i class="fa-solid fa-indian-rupee-sign"></i>
+
+        <div>
+
+            <h2 id="todayIncome">₹45,000</h2>
+
+            <p>Today's Revenue</p>
+
+        </div>
+
+    </div>
+
+</section>
+<section class="cards">
+
+    <div class="card">
+
+        <div class="card-icon blue">
+            <i class="fa-solid fa-file-lines"></i>
+        </div>
+
+        <div class="card-content">
+            <h4>Total LRs</h4>
+            <h2 id="totalLR">0</h2>
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <div class="card-icon green">
+            <i class="fa-solid fa-indian-rupee-sign"></i>
+        </div>
+
+        <div class="card-content">
+            <h4>Total Revenue</h4>
+            <h2 id="totalRevenue">₹0</h2>
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <div class="card-icon orange">
+            <i class="fa-solid fa-truck"></i>
+        </div>
+
+        <div class="card-content">
+            <h4>Active Vehicles</h4>
+            <h2 id="activeVehicles">0</h2>
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <div class="card-icon red">
+            <i class="fa-solid fa-clock"></i>
+        </div>
+
+        <div class="card-content">
+            <h4>Pending Deliveries</h4>
+            <h2 id="pendingLR">0</h2>
+        </div>
+
+    </div>
+
+</section>
+<section class="charts">
+
+    <div class="chart-card">
+
+        <div class="chart-header">
+            <h3>Revenue Trend</h3>
+        </div>
+
+        <canvas id="revenueChart"></canvas>
+
+    </div>
+
+    <div class="chart-card">
+
+        <div class="chart-header">
+            <h3>LR Status</h3>
+        </div>
+
+        <canvas id="statusChart"></canvas>
+
+    </div>
+
+</section>
+<section class="revenue-summary">
+
+   <div class="summary-card">
+    <span>Today's Revenue</span>
+    <strong id="todayRevenue">₹0</strong>
+</div>
+
+
+    <div class="summary-card">
+
+        <h4>This Month</h4>
+
+        <strong id="monthRevenue">₹0</strong>
+    </div>
+
+    <div class="summary-card">
+
+        <h4>Total Collection</h4>
+
+        <strong id="totalCollection">₹0</strong>
+
+    </div>
+
+</section>
+<section class="recent-lr">
+
+    <div class="section-header">
+
+        <h2>Recent LR Records</h2>
+
+        <button class="view-all" >View All</button>
+
+    </div>
+
+    <table>
+
+        <thead>
+
+            <tr>
+
+                <th>LR No</th>
+
+                <th>Customer</th>
+
+                <th>Vehicle</th>
+
+                <th>Origin</th>
+
+                <th>Destination</th>
+
+                <th>Status</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody id="recentLRTable">
+
+        </tbody>
+
+    </table>
+
+</section>
+<section class="bottom-section">
+
+    <!-- Quick Actions -->
+    <div class="quick-actions">
+
+        <h2>Quick Actions</h2>
+
+        <div class="action-grid">
+
+            <button class="action-card" id="addLRBtn">
+    <i class="fa-solid fa-plus"></i>
+    <span>Add LR</span>
+</button>
+
+<button class="action-card" id="customerBtn">
+    <i class="fa-solid fa-users"></i>
+    <span>Add Customer</span>
+</button>
+
+<button class="action-card" id="vehicleBtn">
+    <i class="fa-solid fa-truck"></i>
+    <span>Add Vehicle</span>
+</button>
+
+<button class="action-card" id="reportBtn">
+    <i class="fa-solid fa-chart-column"></i>
+    <span>Reports</span>
+</button>
+
+        </div>
+
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="activity-feed">
+
+        <h2>Recent Activity</h2>
+
+        <ul id="activityList">
+
+        </ul>
+
+    </div>
+
+</section>
+</main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+
+<script type="module" src="js/dashboard.js"></script>
+
+</body>
+
+</html>

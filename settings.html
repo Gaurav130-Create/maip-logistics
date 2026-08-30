@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Settings | MAIP Logistics</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="css/settings.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                <i class="fa-solid fa-truck-fast"></i>
+            </div>
+
+            <div>
+                <h2>MAIP</h2>
+                <span>LOGISTICS</span>
+            </div>
+
+        </div>
+
+
+        <div class="system-status">
+
+            <span class="status-dot"></span>
+
+            <div>
+                <strong>System Online</strong>
+                <small>Transport ERP</small>
+            </div>
+
+        </div>
+
+
+        <nav>
+
+            <a href="dashboard-premium.html">
+                <i class="fa-solid fa-chart-line"></i>
+                Dashboard
+            </a>
+
+            <a href="all-lr.html">
+                <i class="fa-solid fa-file-lines"></i>
+                All LRs
+            </a>
+
+            <a href="customers.html">
+                <i class="fa-solid fa-users"></i>
+                Customers
+            </a>
+
+            <a href="vehicles.html">
+                <i class="fa-solid fa-truck"></i>
+                Vehicles
+            </a>
+
+            <a href="reports.html">
+                <i class="fa-solid fa-chart-pie"></i>
+                Reports
+            </a>
+
+            <a href="settings.html" class="active">
+                <i class="fa-solid fa-gear"></i>
+                Settings
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-footer">
+
+            <i class="fa-solid fa-shield-halved"></i>
+
+            <div>
+                <strong>MAIP Secure</strong>
+                <small>Admin Control Panel</small>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button
+                    class="mobile-menu"
+                    id="mobileMenu">
+
+                    <i class="fa-solid fa-bars"></i>
+
+                </button>
+
+                <div>
+
+                    <span class="eyebrow">
+                        SYSTEM CONTROL
+                    </span>
+
+                    <h1>Settings</h1>
+
+                </div>
+
+            </div>
+
+
+            <div class="topbar-right">
+
+                <button
+                    class="icon-btn"
+                    id="themeBtn">
+
+                    <i class="fa-solid fa-moon"></i>
+
+                </button>
+
+
+                <div class="profile">
+
+                    <div class="avatar">
+                        A
+                    </div>
+
+                    <div>
+
+                        <strong>Admin</strong>
+
+                        <small>
+                            MAIP Logistics
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <div class="content">
+
+
+            <!-- HERO -->
+
+            <section class="hero">
+
+                <div class="hero-main">
+
+                    <div class="hero-icon">
+
+                        <i class="fa-solid fa-sliders"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>
+                            ADMINISTRATION
+                        </span>
+
+                        <h2>
+                            System Settings
+                        </h2>
+
+                        <p>
+                            Configure your MAIP Logistics workspace and preferences.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="secure-badge">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                    Secure Admin Area
+
+                </div>
+
+            </section>
+
+
+            <!-- LAYOUT -->
+
+            <div class="settings-layout">
+
+
+                <!-- SETTINGS NAV -->
+
+                <aside class="settings-nav">
+
+                    <button
+                        class="settings-tab active"
+                        data-section="profile">
+
+                        <i class="fa-solid fa-user"></i>
+
+                        <div>
+                            <strong>Profile</strong>
+                            <small>Admin account</small>
+                        </div>
+
+                    </button>
+
+
+                    <button
+                        class="settings-tab"
+                        data-section="company">
+
+                        <i class="fa-solid fa-building"></i>
+
+                        <div>
+                            <strong>Company</strong>
+                            <small>Business details</small>
+                        </div>
+
+                    </button>
+
+
+                    <button
+                        class="settings-tab"
+                        data-section="appearance">
+
+                        <i class="fa-solid fa-palette"></i>
+
+                        <div>
+                            <strong>Appearance</strong>
+                            <small>Theme preferences</small>
+                        </div>
+
+                    </button>
+
+
+                    <button
+                        class="settings-tab"
+                        data-section="system">
+
+                        <i class="fa-solid fa-server"></i>
+
+                        <div>
+                            <strong>System</strong>
+                            <small>ERP preferences</small>
+                        </div>
+
+                    </button>
+
+
+                    <button
+                        class="settings-tab"
+                        data-section="data">
+
+                        <i class="fa-solid fa-database"></i>
+
+                        <div>
+                            <strong>Data Management</strong>
+                            <small>Backup & storage</small>
+                        </div>
+
+                    </button>
+
+                </aside>
+
+
+                <!-- SETTINGS CONTENT -->
+
+                <section class="settings-content">
+
+
+                    <!-- PROFILE -->
+
+                    <div
+                        class="settings-section active"
+                        id="profile">
+
+                        <div class="section-heading">
+
+                            <span class="eyebrow">
+                                ACCOUNT
+                            </span>
+
+                            <h2>
+                                Admin Profile
+                            </h2>
+
+                            <p>
+                                Manage your administrator information.
+                            </p>
+
+                        </div>
+
+
+                        <div class="profile-banner">
+
+                            <div class="large-avatar">
+                                A
+                            </div>
+
+                            <div>
+
+                                <h3 id="profileDisplayName">
+                                    Admin
+                                </h3>
+
+                                <p>
+                                    System Administrator
+                                </p>
+
+                                <span class="online-label">
+                                    <i class="fa-solid fa-circle"></i>
+                                    Active Account
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <form id="profileForm">
+
+                            <div class="form-grid">
+
+                                <div class="field">
+
+                                    <label>
+                                        Full Name
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="adminName"
+                                        placeholder="Admin">
+
+                                </div>
+
+
+                                <div class="field">
+
+                                    <label>
+                                        Email
+                                    </label>
+
+                                    <input
+                                        type="email"
+                                        id="adminEmail"
+                                        placeholder="admin@example.com">
+
+                                </div>
+
+
+                                <div class="field">
+
+                                    <label>
+                                        Phone
+                                    </label>
+
+                                    <input
+                                        type="tel"
+                                        id="adminPhone"
+                                        placeholder="+91 XXXXX XXXXX">
+
+                                </div>
+
+
+                                <div class="field">
+
+                                    <label>
+                                        Role
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        value="Administrator"
+                                        disabled>
+
+                                </div>
+
+                            </div>
+
+
+                            <button
+                                type="submit"
+                                class="save-btn">
+
+                                <i class="fa-solid fa-check"></i>
+
+                                Save Profile
+
+                            </button>
+
+                        </form>
+
+                    </div>
+
+
+                    <!-- COMPANY -->
+
+                    <div
+                        class="settings-section"
+                        id="company">
+
+                        <div class="section-heading">
+
+                            <span class="eyebrow">
+                                BUSINESS
+                            </span>
+
+                            <h2>
+                                Company Information
+                            </h2>
+
+                            <p>
+                                Update the information used across your logistics system.
+                            </p>
+
+                        </div>
+
+
+                        <form id="companyForm">
+
+                            <div class="form-grid">
+
+                                <div class="field full">
+
+                                    <label>
+                                        Company Name
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="companyName"
+                                        value="MAIP Logistics">
+
+                                </div>
+
+
+                                <div class="field">
+
+                                    <label>
+                                        Business Email
+                                    </label>
+
+                                    <input
+                                        type="email"
+                                        id="companyEmail"
+                                        placeholder="business@maiplogistics.com">
+
+                                </div>
+
+
+                                <div class="field">
+
+                                    <label>
+                                        Business Phone
+                                    </label>
+
+                                    <input
+                                        type="tel"
+                                        id="companyPhone"
+                                        placeholder="+91 XXXXX XXXXX">
+
+                                </div>
+
+
+                                <div class="field">
+
+                                    <label>
+                                        GST Number
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="gstNumber"
+                                        placeholder="GSTIN">
+
+                                </div>
+
+
+                                <div class="field">
+
+                                    <label>
+                                        Website
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="companyWebsite"
+                                        placeholder="www.example.com">
+
+                                </div>
+
+
+                                <div class="field full">
+
+                                    <label>
+                                        Company Address
+                                    </label>
+
+                                    <textarea
+                                        id="companyAddress"
+                                        rows="4"
+                                        placeholder="Full business address"></textarea>
+
+                                </div>
+
+                            </div>
+
+
+                            <button
+                                type="submit"
+                                class="save-btn">
+
+                                <i class="fa-solid fa-check"></i>
+
+                                Save Company Details
+
+                            </button>
+
+                        </form>
+
+                    </div>
+
+
+                    <!-- APPEARANCE -->
+
+                    <div
+                        class="settings-section"
+                        id="appearance">
+
+                        <div class="section-heading">
+
+                            <span class="eyebrow">
+                                INTERFACE
+                            </span>
+
+                            <h2>
+                                Appearance
+                            </h2>
+
+                            <p>
+                                Customize how MAIP Logistics looks on your device.
+                            </p>
+
+                        </div>
+
+
+                        <div class="setting-card">
+
+                            <div class="setting-icon">
+
+                                <i class="fa-solid fa-moon"></i>
+
+                            </div>
+
+                            <div class="setting-info">
+
+                                <strong>
+                                    Dark Mode
+                                </strong>
+
+                                <span>
+                                    Use a darker interface for comfortable viewing.
+                                </span>
+
+                            </div>
+
+
+                            <label class="switch">
+
+                                <input
+                                    type="checkbox"
+                                    id="darkModeSwitch">
+
+                                <span class="slider"></span>
+
+                            </label>
+
+                        </div>
+
+
+                        <div class="theme-preview">
+
+                            <span class="eyebrow">
+                                PREVIEW
+                            </span>
+
+                            <h3>
+                                Interface Theme
+                            </h3>
+
+
+                            <div class="theme-options">
+
+                                <button
+                                    class="theme-option light-option"
+                                    data-theme="light">
+
+                                    <div class="mini-screen light-screen">
+
+                                        <div></div>
+                                        <div></div>
+                                        <div></div>
+
+                                    </div>
+
+                                    <strong>
+                                        Light
+                                    </strong>
+
+                                </button>
+
+
+                                <button
+                                    class="theme-option dark-option"
+                                    data-theme="dark">
+
+                                    <div class="mini-screen dark-screen">
+
+                                        <div></div>
+                                        <div></div>
+                                        <div></div>
+
+                                    </div>
+
+                                    <strong>
+                                        Dark
+                                    </strong>
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- SYSTEM -->
+
+                    <div
+                        class="settings-section"
+                        id="system">
+
+                        <div class="section-heading">
+
+                            <span class="eyebrow">
+                                PREFERENCES
+                            </span>
+
+                            <h2>
+                                System Preferences
+                            </h2>
+
+                            <p>
+                                Configure default behavior of your ERP.
+                            </p>
+
+                        </div>
+
+
+                        <div class="preference-list">
+
+
+                            <div class="setting-card">
+
+                                <div class="setting-icon blue">
+
+                                    <i class="fa-solid fa-bell"></i>
+
+                                </div>
+
+                                <div class="setting-info">
+
+                                    <strong>
+                                        Notifications
+                                    </strong>
+
+                                    <span>
+                                        Show system notifications and alerts.
+                                    </span>
+
+                                </div>
+
+
+                                <label class="switch">
+
+                                    <input
+                                        type="checkbox"
+                                        id="notificationSwitch"
+                                        checked>
+
+                                    <span class="slider"></span>
+
+                                </label>
+
+                            </div>
+
+
+                            <div class="setting-card">
+
+                                <div class="setting-icon green">
+
+                                    <i class="fa-solid fa-floppy-disk"></i>
+
+                                </div>
+
+                                <div class="setting-info">
+
+                                    <strong>
+                                        Auto Save
+                                    </strong>
+
+                                    <span>
+                                        Automatically save local ERP data.
+                                    </span>
+
+                                </div>
+
+
+                                <label class="switch">
+
+                                    <input
+                                        type="checkbox"
+                                        id="autoSaveSwitch"
+                                        checked>
+
+                                    <span class="slider"></span>
+
+                                </label>
+
+                            </div>
+
+
+                            <div class="setting-card">
+
+                                <div class="setting-icon purple">
+
+                                    <i class="fa-solid fa-table"></i>
+
+                                </div>
+
+                                <div class="setting-info">
+
+                                    <strong>
+                                        Compact Tables
+                                    </strong>
+
+                                    <span>
+                                        Use smaller rows in data tables.
+                                    </span>
+
+                                </div>
+
+
+                                <label class="switch">
+
+                                    <input
+                                        type="checkbox"
+                                        id="compactSwitch">
+
+                                    <span class="slider"></span>
+
+                                </label>
+
+                            </div>
+
+
+                            <div class="setting-card">
+
+                                <div class="setting-icon orange">
+
+                                    <i class="fa-solid fa-clock"></i>
+
+                                </div>
+
+                                <div class="setting-info">
+
+                                    <strong>
+                                        24-Hour Time
+                                    </strong>
+
+                                    <span>
+                                        Display time using 24-hour format.
+                                    </span>
+
+                                </div>
+
+
+                                <label class="switch">
+
+                                    <input
+                                        type="checkbox"
+                                        id="timeSwitch">
+
+                                    <span class="slider"></span>
+
+                                </label>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- DATA -->
+
+                    <div
+                        class="settings-section"
+                        id="data">
+
+                        <div class="section-heading">
+
+                            <span class="eyebrow">
+                                STORAGE
+                            </span>
+
+                            <h2>
+                                Data Management
+                            </h2>
+
+                            <p>
+                                Manage your locally stored MAIP Logistics data.
+                            </p>
+
+                        </div>
+
+
+                        <div class="data-warning">
+
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+
+                            <div>
+
+                                <strong>
+                                    Local Storage
+                                </strong>
+
+                                <p>
+                                    Your current demo ERP data is stored in your browser's local storage.
+                                    Clearing browser data can remove it.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="storage-grid">
+
+
+                            <div class="storage-card">
+
+                                <i class="fa-solid fa-file-lines"></i>
+
+                                <span>
+                                    Lorry Receipts
+                                </span>
+
+                                <strong id="dataLR">
+                                    0
+                                </strong>
+
+                            </div>
+
+
+                            <div class="storage-card">
+
+                                <i class="fa-solid fa-users"></i>
+
+                                <span>
+                                    Customers
+                                </span>
+
+                                <strong id="dataCustomers">
+                                    0
+                                </strong>
+
+                            </div>
+
+
+                            <div class="storage-card">
+
+                                <i class="fa-solid fa-truck"></i>
+
+                                <span>
+                                    Vehicles
+                                </span>
+
+                                <strong id="dataVehicles">
+                                    0
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="data-actions">
+
+                            <button
+                                class="outline-btn"
+                                id="exportDataBtn">
+
+                                <i class="fa-solid fa-download"></i>
+
+                                Backup Data
+
+                            </button>
+
+
+                            <button
+                                class="danger-btn"
+                                id="clearDataBtn">
+
+                                <i class="fa-solid fa-trash"></i>
+
+                                Clear All Data
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                </section>
+
+            </div>
+
+
+            <!-- LOGOUT -->
+
+            <section class="logout-card">
+
+                <div>
+
+                    <div class="logout-icon">
+
+                        <i class="fa-solid fa-right-from-bracket"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Sign out of MAIP
+                        </h3>
+
+                        <p>
+                            End your current administrator session.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    id="logoutBtn"
+                    class="logout-btn">
+
+                    Logout
+
+                </button>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<script src="js/settings.js"></script>
+
+</body>
+</html>
